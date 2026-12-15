@@ -4,80 +4,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>brz's wheelie life</title>
+<meta name="theme-color" content="#080d18">
+<title>brz's Wheelie Life</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080d18;color:white;
- font-family:Arial,sans-serif;overflow-x:hidden;
-}
-header{
- background:#101a2d;padding:16px;
- display:flex;justify-content:space-between;align-items:center;
- border-bottom:2px solid #16d9f5;
-}
-header h1{margin:0;color:#16d9f5;letter-spacing:3px}
-header small{color:#91a9c6}
-.stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:8px;padding:12px;max-width:900px;margin:auto;
-}
-.stat{
- background:#111d31;border:1px solid #253c59;
- padding:12px 5px;border-radius:12px;text-align:center;
-}
-.stat label{font-size:11px;color:#91a9c6}
-.stat strong{display:block;font-size:22px;color:#16d9f5;margin-top:5px}
-canvas{
- display:block;width:100%;height:390px;
- background:#6ab8ed;
-}
-#message{text-align:center;padding:10px;color:#16d9f5;font-weight:bold}
-.panel{
- max-width:900px;margin:12px auto;padding:14px;
- background:#111a2c;border:1px solid #273c59;
- border-radius:15px;
-}
-.panel h2{margin:0 0 12px;color:#16d9f5;font-size:18px}
-button{
- background:#1b2b43;color:white;border:1px solid #38516e;
- border-bottom:4px solid #16d9f5;
- border-radius:11px;padding:14px 18px;
- font-weight:bold;font-size:14px;cursor:pointer;
- touch-action:none;
-}
-button:active{transform:scale(.96);background:#16d9f5;color:#07111d}
-button:disabled{opacity:.4}
-button.primary{background:#16d9f5;color:#07111d}
-.controls{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;max-width:600px;margin:15px auto;
- padding:0 12px;
-}
-.controls button{min-height:65px;font-size:16px}
+:root{--cyan:#16d9f5;--panel:#111a2c;--line:#273c59;--muted:#91a9c6}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+header{background:#101a2d;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--cyan);position:sticky;top:0;z-index:5}
+header h1{margin:0;color:var(--cyan);letter-spacing:2px;font-size:clamp(18px,4vw,27px)}
+header small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;max-width:1000px;margin:auto}
+.stat{background:#111d31;border:1px solid #253c59;padding:10px 5px;border-radius:12px;text-align:center}
+.stat label{font-size:10px;color:var(--muted)}
+.stat strong{display:block;font-size:22px;color:var(--cyan);margin-top:5px}
+.game-wrap{max-width:1100px;margin:auto;padding:0 10px}
+canvas{display:block;width:100%;height:390px;background:#6ab8ed;border:1px solid #263d59;border-radius:14px;touch-action:none}
+#message{text-align:center;padding:10px;color:var(--cyan);font-weight:bold;min-height:38px}
+.panel{max-width:1000px;margin:12px auto;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.panel h2{margin:0 0 12px;color:var(--cyan);font-size:18px}
+button{background:#1b2b43;color:#fff;border:1px solid #38516e;border-bottom:4px solid var(--cyan);border-radius:11px;padding:12px 15px;font-weight:bold;font-size:13px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97);background:var(--cyan);color:#07111d}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--cyan);color:#07111d}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:12px auto;padding:0 10px}
+.controls button{min-height:62px;font-size:15px;touch-action:none;user-select:none}
 #gas{grid-column:span 2;background:#087eab}
 .options{display:flex;gap:8px;flex-wrap:wrap}
-.bike-option{flex:1;min-width:100px}
-.bike-option.selected{background:#075b75;border-color:#16d9f5}
-.help{text-align:center;color:#8ba3bd;font-size:12px;padding:10px}
+.bike-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.bike-option{min-width:0;text-align:left;line-height:1.45;padding:11px}
+.bike-option.selected{background:#075b75;border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.bike-option .bike-name{display:block;font-size:13px}
+.bike-option .bike-type,.bike-option .bike-price{display:block;font-size:10px;color:#b5c8dc;font-weight:normal}
+.bike-option .bike-swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid #fff8}
 #garageInfo{color:#9bb0c9;font-size:13px;margin-top:10px}
-@media(max-width:500px){
- canvas{height:310px}
- header h1{font-size:19px}
- .stat strong{font-size:18px}
- .stats{gap:5px;padding:7px}
- .stat{padding:9px 2px}
- button{padding:12px 8px}
-}
+.help{text-align:center;color:#8ba3bd;font-size:12px;line-height:1.5;padding:8px}
+.paint-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=color]{width:58px;height:44px;background:#1b2b43;border:1px solid #38516e;border-radius:8px;padding:3px}
+input[type=text]{background:#081321;color:#fff;border:1px solid #38516e;border-radius:8px;padding:12px;width:120px;font-weight:bold}
+.record-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.record{background:#0b1423;border:1px solid #253c59;padding:10px;border-radius:10px;color:var(--muted);font-size:12px}
+.record strong{display:block;color:white;font-size:18px;margin-top:4px}
+@media(max-width:560px){canvas{height:310px}.stats{gap:5px;padding:7px}.stat{padding:8px 2px}.stat strong{font-size:17px}header{padding:11px}.panel{margin:9px 8px;padding:11px}.bike-grid{grid-template-columns:repeat(2,minmax(0,1fr))}button{padding:11px 9px}}
 </style>
 </head>
 <body>
-
 <header>
- <div>
-  <h1>🏍️ WHEELIE LIFE</h1>
-  <small>THE ULTIMATE WHEELIE ARCADE</small>
- </div>
+ <div><h1>🏍️ WHEELIE LIFE</h1><small>THE ULTIMATE WHEELIE ARCADE</small></div>
  <button onclick="togglePause()" id="pause">Ⅱ PAUSE</button>
 </header>
 
@@ -88,7 +60,7 @@ button.primary{background:#16d9f5;color:#07111d}
  <div class="stat"><label>SPEED</label><strong id="speed">0</strong></div>
 </div>
 
-<canvas id="game"></canvas>
+<div class="game-wrap"><canvas id="game"></canvas></div>
 <div id="message">READY TO RIDE?</div>
 
 <div class="controls">
@@ -100,70 +72,132 @@ button.primary{background:#16d9f5;color:#07111d}
 <div class="panel">
  <h2>🏁 GAME CONTROL</h2>
  <div class="options">
-  <button class="primary" onclick="startGame()">START / RESTART</button>
+  <button class="primary" onclick="startGame()">▶ START / RESTART</button>
   <button onclick="togglePause()">Ⅱ PAUSE</button>
  </div>
- <p class="help">W / ↑ Accelerate · A / ← Lean back · D / → Lean forward · P Pause</p>
+ <p class="help">W / ↑ Accelerate · A / ← Lean back · D / → Lean forward · P Pause<br>Arcade-only controls. Try to hold the wheelie in the balance zone!</p>
 </div>
 
 <div class="panel">
  <h2>🏍️ BIKE GARAGE</h2>
- <div class="options" id="bikeOptions">
-  <button class="bike-option selected" onclick="selectBike(0)">🔴 STREET BIKE<br>FREE</button>
-  <button class="bike-option" onclick="selectBike(1)">🔵 SPORT BIKE<br>100 COINS</button>
-  <button class="bike-option" onclick="selectBike(2)">🟣 SUPERBIKE<br>250 COINS</button>
+ <div class="bike-grid" id="bikeOptions"></div>
+ <div id="garageInfo">Choose your bike.</div>
+</div>
+
+<div class="panel">
+ <h2>🎨 CUSTOM PAINT SHOP</h2>
+ <p class="help" style="text-align:left;padding:0">Paint the bike you currently have selected. Your custom colour is saved separately for each bike.</p>
+ <div class="paint-row">
+  <label for="bikePaint">Colour</label>
+  <input type="color" id="bikePaint" value="#ef3340">
+  <input type="text" id="bikeHex" value="#EF3340" maxlength="7" aria-label="Hex colour">
+  <button class="primary" onclick="applyPaint()">APPLY PAINT</button>
+  <button onclick="resetPaint()">RESET COLOUR</button>
  </div>
- <div id="garageInfo">Your current bike: Street Bike</div>
+ <div id="paintInfo" class="help" style="text-align:left">Select a bike, choose a colour, then apply it.</div>
 </div>
 
 <div class="panel">
  <h2>🏆 YOUR RECORDS</h2>
- <p>Longest wheelie: <strong id="longest">0m</strong></p>
- <p>Total distance: <strong id="total">0m</strong></p>
- <p>Total coins earned: <strong id="earned">0</strong></p>
+ <div class="record-grid">
+  <div class="record">Longest wheelie<strong id="longest">0m</strong></div>
+  <div class="record">Total distance<strong id="total">0m</strong></div>
+  <div class="record">Total coins earned<strong id="earned">0</strong></div>
+  <div class="record">Bikes unlocked<strong id="unlockedCount">1</strong></div>
+ </div>
 </div>
 
 <script>
+"use strict";
+
 const $=id=>document.getElementById(id);
 const canvas=$("game");
 const ctx=canvas.getContext("2d");
 
-let W=0,H=0,ground=0;
-let running=false,paused=false;
+let W=0,H=0,ground=0,dpr=1;
+let running=false,paused=false,gameOver=false;
+
 let distance=0,speed=0,tilt=0,tiltVelocity=0;
+
 let coins=Number(localStorage.wlCoins||0);
 let best=Number(localStorage.wlBest||0);
 let longest=Number(localStorage.wlLongest||0);
 let total=Number(localStorage.wlTotal||0);
 let earned=Number(localStorage.wlEarned||0);
 let bike=Number(localStorage.wlBike||0);
-let unlocked=JSON.parse(localStorage.wlUnlocked||"[0]");
+
+function safeJSON(value,fallback){
+ try{return JSON.parse(value)}
+ catch(e){return JSON.parse(fallback)}
+}
+
+let unlocked=safeJSON(localStorage.wlUnlocked,"[0]");
+let paints=safeJSON(localStorage.wlPaints,"{}");
+
 let gas=false,back=false,forward=false;
 let wheelieDistance=0,combo=0;
 let lastTime=0,roadOffset=0;
-let particles=[];
-let clouds=[];
-let gameOver=false;
+let particles=[],clouds=[];
 
 const bikes=[
- {name:"Street Bike",color:"#ef3340",boost:1},
- {name:"Sport Bike",color:"#168cff",boost:1.15},
- {name:"Superbike",color:"#a855f7",boost:1.3}
+ {name:"Street Bike",type:"Street",style:"street",color:"#ef3340",boost:1,price:0},
+ {name:"Sport Bike",type:"Sport",style:"sport",color:"#168cff",boost:1.15,price:100},
+ {name:"Superbike",type:"Superbike",style:"sport",color:"#a855f7",boost:1.3,price:250},
+
+ {name:"Surron Light Bee X",type:"Electric",style:"electric",color:"#facc15",boost:1.4,price:450},
+ {name:"Surron Ultra Bee",type:"Electric",style:"electric",color:"#22c55e",boost:1.6,price:700},
+ {name:"Surron Storm Bee",type:"Electric",style:"electric",color:"#ef4444",boost:1.8,price:1000},
+
+ {name:"Talaria Sting R",type:"Electric",style:"electric",color:"#22c55e",boost:1.5,price:600},
+ {name:"E Ride Pro SS",type:"Electric",style:"electric",color:"#e5e7eb",boost:1.7,price:900},
+ {name:"Rawrr Mantis",type:"Electric",style:"electric",color:"#f97316",boost:1.8,price:1200},
+ {name:"Stark VARG",type:"Electric",style:"electric",color:"#ef4444",boost:2.2,price:1800},
+ {name:"KTM Freeride E",type:"Electric",style:"electric",color:"#f97316",boost:1.9,price:1500},
+
+ {name:"Yamaha YZ250F",type:"Dirt Bike",style:"dirt",color:"#168cff",boost:1.9,price:1600},
+ {name:"Honda CRF450R",type:"Dirt Bike",style:"dirt",color:"#ef3340",boost:2,price:1900},
+ {name:"Kawasaki KX450",type:"Dirt Bike",style:"dirt",color:"#22c55e",boost:2.1,price:2200},
+ {name:"KTM 250 SX-F",type:"Dirt Bike",style:"dirt",color:"#f97316",boost:2.2,price:2500},
+ {name:"Husqvarna FC 450",type:"Dirt Bike",style:"dirt",color:"#38bdf8",boost:2.3,price:2800},
+ {name:"GasGas MC 450F",type:"Dirt Bike",style:"dirt",color:"#ef4444",boost:2.4,price:3000},
+
+ {name:"Talaria XXX",type:"Electric",style:"electric",color:"#eab308",boost:1.8,price:1400},
+ {name:"Talaria MX5",type:"Electric",style:"electric",color:"#22c55e",boost:2.2,price:2100},
+ {name:"Ventus One",type:"Electric",style:"electric",color:"#a855f7",boost:2.5,price:2800},
+ {name:"Stark VARG EX",type:"Electric",style:"electric",color:"#ef4444",boost:2.8,price:3800},
+
+ {name:"BRZ 72V",type:"Custom Electric",style:"electric",color:"#00e5ff",boost:3,price:4500}
 ];
+
+bike=Number.isInteger(bike)&&bike>=0&&bike<bikes.length?bike:0;
+unlocked=Array.isArray(unlocked)
+ ? [...new Set([0,...unlocked.filter(n=>Number.isInteger(n)&&n>=0&&n<bikes.length)])]
+ : [0];
+
+function bikeColor(n){
+ return paints[n]||bikes[n].color;
+}
 
 function resize(){
  const r=canvas.getBoundingClientRect();
- const d=Math.min(devicePixelRatio||1,2);
- canvas.width=Math.round(r.width*d);
- canvas.height=Math.round(r.height*d);
- ctx.setTransform(d,0,0,d,0,0);
- W=r.width;H=r.height;ground=H*.75;
+ dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(r.width*dpr);
+ canvas.height=Math.round(r.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ W=r.width;
+ H=r.height;
+ ground=H*.75;
 }
+
 window.addEventListener("resize",resize);
 resize();
 
-for(let i=0;i<9;i++){
- clouds.push({x:Math.random()*1200,y:25+Math.random()*100,s:.6+Math.random()*.8});
+for(let i=0;i<10;i++){
+ clouds.push({
+  x:Math.random()*1400,
+  y:25+Math.random()*100,
+  s:.6+Math.random()*.8
+ });
 }
 
 function save(){
@@ -174,6 +208,7 @@ function save(){
  localStorage.wlEarned=earned;
  localStorage.wlBike=bike;
  localStorage.wlUnlocked=JSON.stringify(unlocked);
+ localStorage.wlPaints=JSON.stringify(paints);
 }
 
 function updateUI(){
@@ -184,55 +219,137 @@ function updateUI(){
  $("longest").textContent=longest+"m";
  $("total").textContent=Math.floor(total)+"m";
  $("earned").textContent=earned;
+ $("unlockedCount").textContent=unlocked.length;
+}
+
+function renderGarage(){
+ const host=$("bikeOptions");
+ host.innerHTML="";
+
+ bikes.forEach((b,i)=>{
+  const owned=unlocked.includes(i);
+  const selected=i===bike;
+  const btn=document.createElement("button");
+
+  btn.className="bike-option"+(selected?" selected":"");
+
+  btn.innerHTML=
+   '<span class="bike-name"><span class="bike-swatch" style="background:'+bikeColor(i)+'"></span>'+b.name+'</span>'+
+   '<span class="bike-type">'+b.type+'</span>'+
+   '<span class="bike-price">'+
+   (owned?(selected?"✓ SELECTED":"UNLOCKED"):b.price.toLocaleString()+" COINS")+
+   '</span>';
+
+  btn.addEventListener("click",()=>selectBike(i));
+  host.appendChild(btn);
+ });
+
+ $("garageInfo").textContent="Current bike: "+bikes[bike].name+" ✓";
+ $("bikePaint").value=bikeColor(bike);
+ $("bikeHex").value=bikeColor(bike).toUpperCase();
 }
 
 function selectBike(n){
  if(!unlocked.includes(n)){
-  const price=n===1?100:250;
+  const price=bikes[n].price;
+
   if(coins<price){
-   $("garageInfo").textContent="You need "+price+" coins to unlock this bike!";
+   $("garageInfo").textContent=
+    "You need "+(price-coins).toLocaleString()+" more coins to unlock "+bikes[n].name+".";
    return;
   }
+
   coins-=price;
   unlocked.push(n);
+  $("garageInfo").textContent="Unlocked "+bikes[n].name+"!";
+ }else{
+  $("garageInfo").textContent="Selected: "+bikes[n].name+" ✓";
  }
+
  bike=n;
  save();
- document.querySelectorAll(".bike-option").forEach((b,i)=>{
-  b.classList.toggle("selected",i===bike);
- });
- $("garageInfo").textContent="Current bike: "+bikes[bike].name+" ✓";
+ renderGarage();
  updateUI();
 }
 
+function applyPaint(){
+ const hex=$("bikeHex").value.trim();
+
+ if(!/^#[0-9a-fA-F]{6}$/.test(hex)){
+  $("paintInfo").textContent="Enter a valid colour like #16D9F5.";
+  return;
+ }
+
+ paints[bike]=hex;
+ save();
+ renderGarage();
+ $("paintInfo").textContent="Paint applied to "+bikes[bike].name+" ✓";
+ draw();
+}
+
+function resetPaint(){
+ delete paints[bike];
+ save();
+ renderGarage();
+ $("paintInfo").textContent="Default colour restored for "+bikes[bike].name+".";
+ draw();
+}
+
+$("bikePaint").addEventListener("input",e=>{
+ $("bikeHex").value=e.target.value.toUpperCase();
+});
+
+$("bikeHex").addEventListener("input",e=>{
+ if(/^#[0-9a-fA-F]{6}$/.test(e.target.value)){
+  $("bikePaint").value=e.target.value;
+ }
+});
+
 function startGame(){
- running=true;paused=false;gameOver=false;
- distance=0;speed=0;tilt=0;tiltVelocity=0;
- wheelieDistance=0;combo=0;
+ running=true;
+ paused=false;
+ gameOver=false;
+
+ distance=0;
+ speed=0;
+ tilt=0;
+ tiltVelocity=0;
+ wheelieDistance=0;
+ combo=0;
  particles=[];
- gas=false;back=false;forward=false;
+
+ gas=back=forward=false;
+
  $("message").textContent="KEEP YOUR BALANCE!";
  $("pause").textContent="Ⅱ PAUSE";
 }
 
 function togglePause(){
  if(!running)return;
+
  paused=!paused;
  $("pause").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
  $("message").textContent=paused?"GAME PAUSED":"KEEP YOUR BALANCE!";
 }
 
 function crash(){
- running=false;gameOver=true;
- gas=false;back=false;forward=false;
+ if(!running)return;
+
+ running=false;
+ gameOver=true;
+ gas=back=forward=false;
+
  best=Math.max(best,Math.floor(distance));
  longest=Math.max(longest,Math.floor(wheelieDistance));
- save();updateUI();
- $("message").textContent="💥 CRASH! DISTANCE: "+Math.floor(distance)+"m";
- $("pause").textContent="Ⅱ PAUSE";
- for(let i=0;i<25;i++){
+
+ save();
+ updateUI();
+
+ $("message").textContent="💥 LOOP OUT! DISTANCE: "+Math.floor(distance)+"m";
+
+ for(let i=0;i<28;i++){
   particles.push({
-   x:W*.35+Math.random()*80,
+   x:W*.31+Math.random()*100,
    y:ground-50,
    vx:(Math.random()-.5)*9,
    vy:-Math.random()*8,
@@ -243,85 +360,287 @@ function crash(){
 
 function wheel(x,y,r){
  ctx.fillStyle="#10141e";
- ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle="#b9c6d5";ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.strokeStyle="#b9c6d5";
+ ctx.lineWidth=3;
  ctx.stroke();
- ctx.strokeStyle="#71869e";ctx.lineWidth=2;
- for(let i=0;i<8;i++){
-  let a=i*Math.PI/4;
+
+ ctx.strokeStyle="#71869e";
+ ctx.lineWidth=2;
+
+ for(let i=0;i<10;i++){
+  const a=i*Math.PI/5;
   ctx.beginPath();
   ctx.moveTo(x,y);
   ctx.lineTo(x+Math.cos(a)*r*.8,y+Math.sin(a)*r*.8);
   ctx.stroke();
  }
+
  ctx.fillStyle="#cbd5e1";
- ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(x,y,4,0,Math.PI*2);
+ ctx.fill();
 }
 
+function rounded(x,y,w,h,r,color){
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.roundRect(x,y,w,h,r);
+ ctx.fill();
+}
+
+/* Different arcade bike silhouettes */
 function drawBike(){
+ const b=bikes[bike];
+ const color=bikeColor(bike);
  const x=W*.31;
  const y=ground-24;
+
+ const electric=b.style==="electric";
+ const dirt=b.style==="dirt";
+ const sport=b.style==="sport";
+
+ const rearR=electric||dirt?24:22;
+ const frontR=electric||dirt?24:22;
+
  ctx.save();
  ctx.translate(x,y);
  ctx.rotate(tilt);
- const color=bikes[bike].color;
 
- // Rear and front wheels
- wheel(-42,0,22);
- wheel(75,0,22);
+ wheel(-43,0,rearR);
+ wheel(76,0,frontR);
 
- // Bike frame
- ctx.lineWidth=7;
  ctx.lineCap="round";
- ctx.strokeStyle=color;
- ctx.beginPath();
- ctx.moveTo(-42,0);ctx.lineTo(-5,-34);
- ctx.lineTo(35,0);ctx.lineTo(-42,0);
- ctx.moveTo(-5,-34);ctx.lineTo(75,0);
- ctx.stroke();
+ ctx.lineJoin="round";
 
- // Exhaust
- ctx.strokeStyle="#94a3b8";ctx.lineWidth=8;
- ctx.beginPath();ctx.moveTo(-38,-8);ctx.lineTo(-57,-16);ctx.stroke();
+ if(electric){
+  // Electric dirt-bike frame
+  ctx.strokeStyle="#d1d9e3";
+  ctx.lineWidth=7;
+  ctx.beginPath();
+  ctx.moveTo(-43,0);
+  ctx.lineTo(-8,-34);
+  ctx.lineTo(35,0);
+  ctx.lineTo(-43,0);
+  ctx.stroke();
 
- // Seat
- ctx.fillStyle="#171b29";
- ctx.beginPath();
- ctx.roundRect(-24,-47,49,11,5);ctx.fill();
+  // Battery and frame
+  ctx.strokeStyle=color;
+  ctx.lineWidth=10;
+  ctx.beginPath();
+  ctx.moveTo(-10,-36);
+  ctx.lineTo(18,-48);
+  ctx.lineTo(38,-31);
+  ctx.stroke();
 
- // Fuel tank
- ctx.fillStyle=color;
- ctx.beginPath();
- ctx.moveTo(-8,-59);ctx.quadraticCurveTo(12,-77,38,-58);
- ctx.lineTo(38,-39);ctx.lineTo(-5,-39);ctx.fill();
+  rounded(-8,-47,27,27,5,"#202b3b");
 
- // Front fork
- ctx.strokeStyle="#d1d5db";ctx.lineWidth=5;
- ctx.beginPath();ctx.moveTo(35,-3);ctx.lineTo(70,-20);ctx.stroke();
+  ctx.strokeStyle="#d6e2ee";
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(36,-32);
+  ctx.lineTo(68,-20);
+  ctx.stroke();
+
+  rounded(-35,-56,42,9,4,"#111827");
+
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(-30,-59);
+  ctx.lineTo(-19,-75);
+  ctx.lineTo(10,-73);
+  ctx.lineTo(24,-48);
+  ctx.lineTo(-14,-45);
+  ctx.closePath();
+  ctx.fill();
+
+  // Front number plate
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(48,-57);
+  ctx.lineTo(73,-48);
+  ctx.lineTo(70,-25);
+  ctx.lineTo(49,-34);
+  ctx.closePath();
+  ctx.fill();
+
+ }else if(dirt){
+  // Petrol motocross frame
+  ctx.strokeStyle="#cbd5e1";
+  ctx.lineWidth=6;
+  ctx.beginPath();
+  ctx.moveTo(-43,0);
+  ctx.lineTo(-12,-35);
+  ctx.lineTo(36,0);
+  ctx.lineTo(-43,0);
+  ctx.stroke();
+
+  ctx.strokeStyle=color;
+  ctx.lineWidth=9;
+  ctx.beginPath();
+  ctx.moveTo(-17,-43);
+  ctx.lineTo(10,-67);
+  ctx.lineTo(39,-49);
+  ctx.lineTo(27,-29);
+  ctx.stroke();
+
+  rounded(-33,-57,35,9,4,"#111827");
+
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(-16,-65);
+  ctx.lineTo(-4,-80);
+  ctx.lineTo(23,-69);
+  ctx.lineTo(34,-43);
+  ctx.lineTo(7,-43);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle="#e5e7eb";
+  ctx.beginPath();
+  ctx.moveTo(53,-55);
+  ctx.lineTo(79,-44);
+  ctx.lineTo(73,-24);
+  ctx.lineTo(50,-34);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle="#e5e7eb";
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(35,-5);
+  ctx.lineTo(69,-23);
+  ctx.stroke();
+
+ }else if(sport){
+  // Sport bike fairings
+  ctx.strokeStyle="#aebccc";
+  ctx.lineWidth=6;
+  ctx.beginPath();
+  ctx.moveTo(-43,0);
+  ctx.lineTo(-8,-29);
+  ctx.lineTo(35,0);
+  ctx.lineTo(-43,0);
+  ctx.stroke();
+
+  rounded(-25,-48,62,12,5,"#101827");
+
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(-15,-53);
+  ctx.quadraticCurveTo(3,-82,34,-63);
+  ctx.lineTo(55,-38);
+  ctx.lineTo(17,-35);
+  ctx.lineTo(-10,-39);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle="#dbeafe";
+  ctx.beginPath();
+  ctx.moveTo(53,-49);
+  ctx.lineTo(76,-38);
+  ctx.lineTo(66,-27);
+  ctx.lineTo(49,-34);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle="#d1d5db";
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(36,-2);
+  ctx.lineTo(69,-24);
+  ctx.stroke();
+
+  ctx.fillStyle="#111827";
+  ctx.beginPath();
+  ctx.moveTo(-44,-8);
+  ctx.lineTo(-58,-17);
+  ctx.lineTo(-38,-16);
+  ctx.fill();
+
+ }else{
+  // Standard street bike
+  ctx.strokeStyle=color;
+  ctx.lineWidth=7;
+  ctx.beginPath();
+  ctx.moveTo(-43,0);
+  ctx.lineTo(-5,-34);
+  ctx.lineTo(35,0);
+  ctx.lineTo(-43,0);
+  ctx.moveTo(-5,-34);
+  ctx.lineTo(76,0);
+  ctx.stroke();
+
+  ctx.strokeStyle="#94a3b8";
+  ctx.lineWidth=8;
+  ctx.beginPath();
+  ctx.moveTo(-38,-8);
+  ctx.lineTo(-57,-16);
+  ctx.stroke();
+
+  rounded(-24,-47,49,11,5,"#171b29");
+
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(-8,-59);
+  ctx.quadraticCurveTo(12,-77,38,-58);
+  ctx.lineTo(38,-39);
+  ctx.lineTo(-5,-39);
+  ctx.fill();
+
+  ctx.strokeStyle="#d1d5db";
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(35,-3);
+  ctx.lineTo(70,-20);
+  ctx.stroke();
+ }
 
  // Handlebars
- ctx.strokeStyle="#171b29";ctx.lineWidth=5;
- ctx.beginPath();ctx.moveTo(61,-28);ctx.lineTo(85,-38);ctx.stroke();
+ ctx.strokeStyle="#171b29";
+ ctx.lineWidth=5;
+ ctx.beginPath();
+ ctx.moveTo(62,-28);
+ ctx.lineTo(86,-38);
+ ctx.stroke();
 
- // Rider
+ // Rider body
  ctx.fillStyle="#111827";
  ctx.beginPath();
- ctx.moveTo(-13,-46);ctx.lineTo(0,-84);
- ctx.lineTo(35,-73);ctx.lineTo(24,-40);ctx.fill();
+ ctx.moveTo(-13,-45);
+ ctx.lineTo(0,-82);
+ ctx.lineTo(35,-72);
+ ctx.lineTo(25,-39);
+ ctx.closePath();
+ ctx.fill();
 
  // Rider arms
- ctx.strokeStyle="#111827";ctx.lineWidth=9;
- ctx.beginPath();ctx.moveTo(10,-72);ctx.lineTo(66,-35);ctx.stroke();
+ ctx.strokeStyle="#111827";
+ ctx.lineWidth=9;
+ ctx.beginPath();
+ ctx.moveTo(10,-70);
+ ctx.lineTo(67,-35);
+ ctx.stroke();
 
  // Helmet
  ctx.fillStyle="#facc15";
- ctx.beginPath();ctx.arc(2,-97,16,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#172033";
- ctx.beginPath();ctx.roundRect(8,-105,13,9,3);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(2,-96,16,0,Math.PI*2);
+ ctx.fill();
 
- // Lights
+ ctx.fillStyle="#172033";
+ ctx.beginPath();
+ ctx.roundRect(8,-104,13,9,3);
+ ctx.fill();
+
+ // Headlight
  ctx.fillStyle="#e0f2fe";
- ctx.beginPath();ctx.arc(77,-24,5,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(77,-24,5,0,Math.PI*2);
+ ctx.fill();
 
  ctx.restore();
 }
@@ -330,20 +649,24 @@ function draw(){
  ctx.clearRect(0,0,W,H);
 
  // Sky
- let sky=ctx.createLinearGradient(0,0,0,H);
+ const sky=ctx.createLinearGradient(0,0,0,H);
  sky.addColorStop(0,"#2189c9");
  sky.addColorStop(.7,"#b2e4f6");
  sky.addColorStop(1,"#f1e7d0");
- ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=sky;
+ ctx.fillRect(0,0,W,H);
 
  // Sun
  ctx.fillStyle="#ffe9a4";
- ctx.beginPath();ctx.arc(W*.8,65,32,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(W*.8,65,32,0,Math.PI*2);
+ ctx.fill();
 
  // Clouds
  ctx.fillStyle="rgba(255,255,255,.8)";
  clouds.forEach(c=>{
   let x=((c.x-roadOffset*.12)%(W+180)+W+180)%(W+180)-80;
+
   ctx.beginPath();
   ctx.arc(x,c.y,19*c.s,0,Math.PI*2);
   ctx.arc(x+23*c.s,c.y-8*c.s,24*c.s,0,Math.PI*2);
@@ -353,20 +676,35 @@ function draw(){
 
  // Mountains
  ctx.fillStyle="#568d91";
- ctx.beginPath();ctx.moveTo(0,ground);
+ ctx.beginPath();
+ ctx.moveTo(0,ground);
+
  for(let x=0;x<=W;x+=8){
-  ctx.lineTo(x,ground-90-Math.sin((x+roadOffset*.08)*.009)*45);
+  ctx.lineTo(
+   x,
+   ground-90-Math.sin((x+roadOffset*.08)*.009)*45
+  );
  }
- ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+
+ ctx.lineTo(W,H);
+ ctx.lineTo(0,H);
+ ctx.fill();
 
  // Trees
  for(let i=0;i<12;i++){
   let x=((i*145-roadOffset*.35)%(W+160)+W+160)%(W+160)-60;
+
   ctx.fillStyle="#704d35";
   ctx.fillRect(x,ground-85,12,85);
+
   ctx.fillStyle="#176c50";
-  ctx.beginPath();ctx.arc(x+6,ground-95,31,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.arc(x-10,ground-72,22,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x+6,ground-95,31,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(x-10,ground-72,22,0,Math.PI*2);
+  ctx.fill();
  }
 
  // Grass
@@ -384,6 +722,7 @@ function draw(){
 
  // Road markings
  ctx.fillStyle="#facc15";
+
  for(let x=-80;x<W+80;x+=100){
   let xx=((x-roadOffset*2)%100+100)%100+x;
   ctx.fillRect(xx,ground+55,48,5);
@@ -391,87 +730,123 @@ function draw(){
 
  drawBike();
 
- // Particles
+ // Crash particles
  particles.forEach(p=>{
   ctx.globalAlpha=Math.max(0,p.life);
   ctx.fillStyle="#fbbf24";
-  ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,4,0,Math.PI*2);
+  ctx.fill();
   ctx.globalAlpha=1;
  });
 
+ // Start screen
  if(!running){
   ctx.fillStyle="rgba(4,12,25,.28)";
   ctx.fillRect(0,0,W,H);
+
   ctx.fillStyle="white";
   ctx.textAlign="center";
   ctx.font="bold 25px Arial";
   ctx.fillText(gameOver?"TRY AGAIN!":"WHEELIE LIFE",W/2,H*.25);
+
   ctx.font="14px Arial";
-  ctx.fillText(gameOver?"Press START to ride again":"Press START to begin",W/2,H*.25+28);
+  ctx.fillText(
+   gameOver?"Press START to ride again":"Press START to begin",
+   W/2,
+   H*.25+28
+  );
  }
 
- // Wheelie meter
+ // Wheelie angle gauge
  ctx.fillStyle="rgba(0,0,0,.4)";
- ctx.fillRect(W-145,15,125,15);
+ ctx.fillRect(W-150,15,130,17);
+
  ctx.fillStyle="#16d9f5";
- ctx.fillRect(W-145,15,125*Math.max(0,Math.min(1,(-tilt)/.7)),15);
+ ctx.fillRect(
+  W-150,
+  15,
+  130*Math.max(0,Math.min(1,(-tilt)/(Math.PI/2))),
+  17
+ );
+
  ctx.fillStyle="white";
- ctx.font="10px Arial";ctx.textAlign="right";
- ctx.fillText("WHEELIE BALANCE",W-20,11);
+ ctx.font="10px Arial";
+ ctx.textAlign="right";
+ ctx.fillText("WHEELIE ANGLE",W-20,11);
+
+ ctx.fillStyle="rgba(255,255,255,.8)";
+ ctx.textAlign="left";
+ ctx.font="bold 12px Arial";
+ ctx.fillText(bikes[bike].name,W-145,51);
 }
 
 function update(dt){
  if(!running||paused)return;
+
  const s=dt/16.67;
 
  // Acceleration
- if(gas)speed+=.075*s*bikes[bike].boost;
- else speed-=.025*s;
+ if(gas){
+  speed+=.075*s*bikes[bike].boost;
+ }else{
+  speed-=.025*s;
+ }
+
  speed=Math.max(0,Math.min(16,speed));
 
- // Arcade balance
+ // Arcade balance controls
  if(back)tiltVelocity-=.0016*s;
  if(forward)tiltVelocity+=.0022*s;
 
  // Natural stabilisation
- tiltVelocity+=(-.29-tilt)*.0005*s;
+ tiltVelocity+=(-.20-tilt)*.0005*s;
  tiltVelocity*=Math.pow(.985,s);
  tilt+=tiltVelocity*s;
 
- // Slight speed-based movement
  if(speed>2)tilt-=.00008*s;
  if(speed<1)tilt*=.995;
 
- distance+=speed*.035*s;
- roadOffset+=speed*1.8*s;
- total+=speed*.035*s;
+ // Distance and road movement
+ const moved=speed*.035*s;
 
- // Score a wheelie when in the sweet spot
- if(speed>3 && tilt<-.12 && tilt>-.62){
-  wheelieDistance+=speed*.035*s;
+ distance+=moved;
+ roadOffset+=speed*1.8*s;
+ total+=moved;
+
+ // Score wheelies
+ if(speed>3&&tilt<-.12&&tilt>-.62){
+  wheelieDistance+=moved;
   combo+=.02*s;
-  if(Math.floor(wheelieDistance/35)>Math.floor((wheelieDistance-speed*.035*s)/35)){
+
+  if(
+   Math.floor(wheelieDistance/35)>
+   Math.floor((wheelieDistance-moved)/35)
+  ){
    coins+=2;
    earned+=2;
   }
+
   $("message").textContent="🔥 WHEELIE! x"+(1+Math.floor(combo/4));
  }else{
   combo=0;
  }
 
- // Too much backward tilt = crash
- if(tilt<-.76){
+ // Arcade loop-out at 90 degrees
+ if(tilt<=-Math.PI/2){
   crash();
  }
 
+ // Particles
  particles.forEach(p=>{
-  p.x+=p.vx*s;p.y+=p.vy*s;p.vy+=.2*s;p.life-=.025*s;
+  p.x+=p.vx*s;
+  p.y+=p.vy*s;
+  p.vy+=.2*s;
+  p.life-=.025*s;
  });
+
  particles=particles.filter(p=>p.life>0);
 
- if(Math.floor(distance)%10===0) {
-  // UI refresh is handled below
- }
  updateUI();
  save();
 }
@@ -479,59 +854,74 @@ function update(dt){
 function loop(time){
  const dt=Math.min(time-lastTime||16,35);
  lastTime=time;
+
  update(dt);
  draw();
+
  requestAnimationFrame(loop);
 }
 
 // Touch controls
 function hold(id,type){
  const el=$(id);
+
  const down=e=>{
   e.preventDefault();
+
   if(type==="gas")gas=true;
   if(type==="back")back=true;
   if(type==="forward")forward=true;
  };
- const up=e=>{
+
+ const up=()=>{
   if(type==="gas")gas=false;
   if(type==="back")back=false;
   if(type==="forward")forward=false;
  };
+
  el.addEventListener("pointerdown",down);
  el.addEventListener("pointerup",up);
  el.addEventListener("pointercancel",up);
  el.addEventListener("lostpointercapture",up);
 }
+
 hold("gas","gas");
 hold("lean","back");
 hold("balance","forward");
 
+// Keyboard controls
 window.addEventListener("keydown",e=>{
  const k=e.key.toLowerCase();
- if(["arrowup","arrowleft","arrowright"," "].includes(k))e.preventDefault();
+
+ if(["arrowup","arrowleft","arrowright"," "].includes(k)){
+  e.preventDefault();
+ }
+
  if(k==="w"||k==="arrowup")gas=true;
  if(k==="a"||k==="arrowleft")back=true;
  if(k==="d"||k==="arrowright")forward=true;
+
  if(k==="p"&&!e.repeat)togglePause();
 });
+
 window.addEventListener("keyup",e=>{
  const k=e.key.toLowerCase();
+
  if(k==="w"||k==="arrowup")gas=false;
  if(k==="a"||k==="arrowleft")back=false;
  if(k==="d"||k==="arrowright")forward=false;
 });
+
 window.addEventListener("blur",()=>{
- gas=false;back=false;forward=false;
+ gas=back=forward=false;
 });
 
+// Load the garage and start the game loop
+renderGarage();
 updateUI();
-document.querySelectorAll(".bike-option").forEach((b,i)=>{
- b.classList.toggle("selected",i===bike);
-});
-$("garageInfo").textContent="Current bike: "+bikes[bike].name;
 draw();
 requestAnimationFrame(loop);
+
 </script>
 </body>
 </html>
