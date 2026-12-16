@@ -8,11 +8,7 @@
 <title>Brz's Wheelie Life</title>
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#080d18;--panel:#111c2e;--panel2:#16243a;--line:#263d59;
- --cyan:#16d9f5;--blue:#328cff;--purple:#a879ff;
- --white:#f2f8ff;--muted:#8da5c1;--green:#43e6a0;--red:#ff607d
-}
+:root{--bg:#080d18;--panel:#111c2e;--line:#263d59;--cyan:#16d9f5;--blue:#328cff;--purple:#a879ff;--white:#f2f8ff;--muted:#8da5c1;--green:#43e6a0;--red:#ff607d}
 body{margin:0;background:radial-gradient(ellipse at 50% -20%,#172c48 0,#080d18 60%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
 button{font:inherit;cursor:pointer;border:0}
 .app{max-width:1450px;margin:auto;padding:18px}
@@ -96,17 +92,13 @@ footer{text-align:center;color:#526982;font-size:9px;letter-spacing:2px;padding:
 <body>
 <div class="app">
 <header>
- <div class="brand">
-  <div class="logo">🏁</div>
-  <div><h1>BRZ'S WHEELIE LIFE</h1><div class="sub">RIDE • BALANCE • BUILD YOUR GARAGE</div></div>
- </div>
+ <div class="brand"><div class="logo">🏁</div><div><h1>BRZ'S WHEELIE LIFE</h1><div class="sub">RIDE • BALANCE • BUILD YOUR GARAGE</div></div></div>
  <div class="money">
   <div class="stat"><small>YOUR COINS</small><strong id="coins">0</strong></div>
   <div class="stat"><small>BEST SCORE</small><strong id="best">0</strong></div>
   <div class="stat"><small>BIKES OWNED</small><strong id="owned">1 / 23</strong></div>
  </div>
 </header>
-
 <nav class="tabs">
  <button class="tab active" data-page="ride">🏍 RIDE</button>
  <button class="tab" data-page="garage">GARAGE</button>
@@ -143,16 +135,13 @@ footer{text-align:center;color:#526982;font-size:9px;letter-spacing:2px;padding:
      <button class="ctrl" data-control="brake">▼ BRAKE <span>S / DOWN</span></button>
      <button class="ctrl" id="pauseBtn">Ⅱ PAUSE <span>P KEY</span></button>
     </div>
-    <div class="actions">
-     <button class="action" id="restartBtn">↻ RESTART RUN</button>
-     <button class="action secondary" id="resetBikeBtn">RESET BIKE</button>
-    </div>
+    <div class="actions"><button class="action" id="restartBtn">↻ RESTART RUN</button><button class="action secondary" id="resetBikeBtn">RESET BIKE</button></div>
    </div>
    <div class="panel side-card">
     <div class="eyebrow">CURRENT TRICK</div>
     <div class="big-trick" id="trickDisplay">NONE</div>
     <div class="small-line" id="trickInfo">Lift the front wheel to start.</div>
-    <div class="notice">Keep the balance marker inside the green zone to build your score. The game loop-out limit is 90°.</div>
+    <div class="notice">Find the green balance zone to build your score. The game loop-out limit is 90°.</div>
    </div>
    <div class="panel side-card">
     <div class="eyebrow">SESSION PROGRESS</div>
@@ -176,15 +165,12 @@ footer{text-align:center;color:#526982;font-size:9px;letter-spacing:2px;padding:
  <p class="page-desc">Give your selected bike its own colour. Paint choices are saved separately for every bike.</p>
  <div class="shop-layout">
   <div class="panel shop-box">
-   <div class="eyebrow">CURRENT BIKE</div>
-   <h3 id="paintBikeName">Street Bike</h3>
+   <div class="eyebrow">CURRENT BIKE</div><h3 id="paintBikeName">Street Bike</h3>
    <div class="bike-preview" style="height:180px"><canvas id="paintPreview" width="500" height="180"></canvas></div>
-   <p>Choose a colour below. Your selected bike's paint will be remembered.</p>
-   <div class="paint-options" id="paintOptions"></div>
+   <p>Choose a colour below. Your selected bike's paint will be remembered.</p><div class="paint-options" id="paintOptions"></div>
   </div>
   <div class="panel shop-box">
-   <div class="eyebrow">CUSTOM COLOUR</div>
-   <h3>Choose your own colour</h3>
+   <div class="eyebrow">CUSTOM COLOUR</div><h3>Choose your own colour</h3>
    <p>Use the colour picker to create a custom paint job.</p>
    <input type="color" id="customColour" value="#16d9f5" style="width:100%;height:55px;background:#101b2d;border:1px solid var(--line);border-radius:10px;padding:5px">
    <div class="actions"><button class="action" id="applyColour">APPLY PAINT</button><button class="action secondary" id="defaultPaint">DEFAULT PAINT</button></div>
@@ -194,51 +180,30 @@ footer{text-align:center;color:#526982;font-size:9px;letter-spacing:2px;padding:
 </section>
 
 <section class="page" id="upgrades">
- <h2 class="page-title">BIKE UPGRADES</h2>
- <p class="page-desc">Improve your bike's game handling with upgrades. Each level costs more than the last.</p>
+ <h2 class="page-title">BIKE UPGRADES</h2><p class="page-desc">Improve your bike's game handling with upgrades. Each level costs more than the last.</p>
  <div class="shop-layout">
+  <div class="panel shop-box"><div class="eyebrow">PERFORMANCE SHOP</div><h3>Improve your setup</h3><div id="upgradeList"></div></div>
   <div class="panel shop-box">
-   <div class="eyebrow">PERFORMANCE SHOP</div>
-   <h3>Improve your setup</h3>
-   <div id="upgradeList"></div>
-  </div>
-  <div class="panel shop-box">
-   <div class="eyebrow">YOUR BUILD</div>
-   <h3 id="upgradeBikeName">Street Bike</h3>
+   <div class="eyebrow">YOUR BUILD</div><h3 id="upgradeBikeName">Street Bike</h3>
    <p>Upgrades affect the handling of your bike in the game.</p>
-   <p>Engine level: <strong id="engineLevel">0</strong></p>
-   <p>Balance level: <strong id="balanceLevel">0</strong></p>
-   <p>Brake level: <strong id="brakeLevel">0</strong></p>
+   <p>Engine level: <strong id="engineLevel">0</strong></p><p>Balance level: <strong id="balanceLevel">0</strong></p><p>Brake level: <strong id="brakeLevel">0</strong></p>
    <div class="notice">Upgrade levels are saved automatically and stay with your game save.</div>
   </div>
  </div>
 </section>
 
 <section class="page" id="maps">
- <h2 class="page-title">RIDE LOCATIONS</h2>
- <p class="page-desc">Choose a scene for your next game session.</p>
- <div class="map-grid" id="mapGrid"></div>
+ <h2 class="page-title">RIDE LOCATIONS</h2><p class="page-desc">Choose a scene for your next game session.</p><div class="map-grid" id="mapGrid"></div>
 </section>
 
 <section class="page" id="records">
- <h2 class="page-title">RIDER RECORDS</h2>
- <p class="page-desc">Your personal progress and best achievements.</p>
+ <h2 class="page-title">RIDER RECORDS</h2><p class="page-desc">Your personal progress and best achievements.</p>
  <div class="shop-layout">
-  <div class="panel shop-box">
-   <div class="eyebrow">CAREER STATS</div>
-   <h3>Your riding history</h3>
-   <p>Best score: <strong id="recordBest">0</strong></p>
-   <p>Longest wheelie: <strong id="recordLongest">0 seconds</strong></p>
-   <p>Total wheelies: <strong id="recordTotal">0</strong></p>
-   <p>Total coins earned: <strong id="recordEarned">0</strong></p>
-   <p>Experience: <strong id="recordXP">0 XP</strong></p>
+  <div class="panel shop-box"><div class="eyebrow">CAREER STATS</div><h3>Your riding history</h3>
+   <p>Best score: <strong id="recordBest">0</strong></p><p>Longest wheelie: <strong id="recordLongest">0 seconds</strong></p><p>Total wheelies: <strong id="recordTotal">0</strong></p><p>Total coins earned: <strong id="recordEarned">0</strong></p><p>Experience: <strong id="recordXP">0 XP</strong></p>
   </div>
-  <div class="panel shop-box">
-   <div class="eyebrow">COLLECTION</div>
-   <h3>Garage progress</h3>
-   <p>Bikes unlocked: <strong id="recordBikes">1 / 23</strong></p>
-   <p>Selected bike: <strong id="recordBike">Street Bike</strong></p>
-   <p>Location: <strong id="recordMap">Country Road</strong></p>
+  <div class="panel shop-box"><div class="eyebrow">COLLECTION</div><h3>Garage progress</h3>
+   <p>Bikes unlocked: <strong id="recordBikes">1 / 23</strong></p><p>Selected bike: <strong id="recordBike">Street Bike</strong></p><p>Location: <strong id="recordMap">Country Road</strong></p>
    <div class="notice">Keep riding to earn coins, unlock more bikes and beat your best score.</div>
   </div>
  </div>
@@ -247,11 +212,12 @@ footer{text-align:center;color:#526982;font-size:9px;letter-spacing:2px;padding:
 </div>
 
 <script>
-(() => {
+(()=>{
 "use strict";
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fmt=n=>Math.floor(n).toLocaleString("en-GB");
+
 const bikes=[
 {name:"Street Bike",type:"street",price:0,power:1,colour:"#e9edf4",shape:0},
 {name:"Sport Bike",type:"sport",price:350,power:1.12,colour:"#e34b54",shape:1},
@@ -300,16 +266,18 @@ if(!upgrades||typeof upgrades!=="object")upgrades={};
 let mapIndex=clamp(Number(saved("wlMap",0))||0,0,maps.length-1);
 let xp=Number(saved("wlXP",0))||0;
 let bestScore=Number(saved("wlBestScore",best))||best;
-let sessionCoins=0,score=0,sessionTime=0,wheelieTime=0;
+let sessionCoins=0,score=0,wheelieTime=0;
 let speed=0,angle=0,angularVelocity=0,paused=false,crashed=false;
-let wheelieCounted=false,coinProgress=0,scoreRemainder=0;
-let currentTrick="READY TO RIDE",trickTimer=0,perfectTime=0;
+let wheelieCounted=false,scoreRemainder=0;
+let currentTrick="READY TO RIDE",trickTimer=0;
 let lastFrame=0,keys={},touch={gas:false,back:false,forward:false,brake:false};
 let game=$("game"),ctx=game.getContext("2d");
-let W=1000,H=520,groundY=390,world=0;
+const W=1000,H=520,groundY=390;
+let world=0;
 const currentBike=()=>bikes[selected];
 const paintOf=i=>paintData[i]||bikes[i].colour;
 const up=()=>upgrades[selected]||(upgrades[selected]={engine:0,balance:0,brakes:0});
+
 function save(){
  localStorage.setItem("wlCoins",coins);
  localStorage.setItem("wlBest",best);
@@ -334,6 +302,7 @@ function setPage(name){
  if(name==="records")renderRecords();
 }
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+
 function drawWheel(c,x,y,r){
  c.save();c.translate(x,y);
  c.fillStyle="#090d13";c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
@@ -343,21 +312,19 @@ function drawWheel(c,x,y,r){
  c.fillStyle="#6b7c8d";c.beginPath();c.arc(0,0,r*.19,0,Math.PI*2);c.fill();
  c.restore();
 }
+
 function drawBike(c,x,y,scale,bikeIndex,lean=0,paintOverride=null){
  const b=bikes[bikeIndex],col=paintOverride||paintOf(bikeIndex);
  const s=scale,shape=b.shape;
  c.save();c.translate(x,y);c.rotate(-lean);c.scale(s,s);
  const electric=b.type==="electric",dirt=b.type==="dirt",sport=b.type==="sport";
- const rearX=-92,frontX=82,wheelY=0,r=dirt?30:27;
- // Wheels and swingarm
- drawWheel(c,rearX,wheelY,r);drawWheel(c,frontX,wheelY,r);
+ const rearX=-92,frontX=82,r=dirt?30:27;
+ drawWheel(c,rearX,0,r);drawWheel(c,frontX,0,r);
  c.strokeStyle="#8fa4b8";c.lineWidth=7;c.lineCap="round";
  c.beginPath();c.moveTo(rearX+5,-4);c.lineTo(-15,-33);c.lineTo(frontX-8,-3);c.stroke();
  c.strokeStyle="#34485c";c.lineWidth=3;c.beginPath();c.moveTo(rearX+7,-4);c.lineTo(-15,-33);c.stroke();
- // Forks
  c.strokeStyle="#b9c8d4";c.lineWidth=5;c.beginPath();c.moveTo(frontX-4,-5);c.lineTo(frontX-26,-77);c.stroke();
  c.strokeStyle="#435b71";c.lineWidth=9;c.beginPath();c.moveTo(frontX-10,-33);c.lineTo(frontX-24,-75);c.stroke();
- // Frame and engine/battery
  c.lineWidth=8;c.strokeStyle="#60788d";c.beginPath();c.moveTo(-50,-31);c.lineTo(-15,-62);c.lineTo(35,-39);c.lineTo(-4,-15);c.lineTo(-50,-31);c.stroke();
  c.fillStyle="#172535";c.beginPath();c.roundRect(-39,-39,53,31,7);c.fill();
  if(electric){
@@ -368,13 +335,11 @@ function drawBike(c,x,y,scale,bikeIndex,lean=0,paintOverride=null){
   c.fillStyle="#586a7c";c.beginPath();c.ellipse(-12,-28,23,14,0,0,Math.PI*2);c.fill();
   c.fillStyle="#293747";c.fillRect(-21,-38,19,25);
  }
- // Body silhouette varies by individual model
  c.fillStyle=col;
  if(dirt){
   c.beginPath();c.moveTo(-66,-47);c.lineTo(-39,-65);c.lineTo(-8,-59);c.lineTo(17,-47);c.lineTo(8,-35);c.lineTo(-37,-37);c.closePath();c.fill();
   c.beginPath();c.moveTo(16,-49);c.lineTo(49,-64);c.lineTo(75,-74);c.lineTo(62,-62);c.lineTo(35,-36);c.lineTo(13,-38);c.closePath();c.fill();
   c.beginPath();c.moveTo(-65,-48);c.lineTo(-87,-58);c.lineTo(-72,-37);c.lineTo(-50,-36);c.closePath();c.fill();
-  // high motocross mudguard
   c.beginPath();c.moveTo(52,-70);c.lineTo(102,-82);c.lineTo(91,-73);c.lineTo(61,-65);c.closePath();c.fill();
  }else if(electric){
   c.beginPath();c.moveTo(-69,-48);c.lineTo(-47,-72);c.lineTo(-16,-69);c.lineTo(4,-53);c.lineTo(40,-48);c.lineTo(29,-33);c.lineTo(-38,-34);c.closePath();c.fill();
@@ -388,28 +353,18 @@ function drawBike(c,x,y,scale,bikeIndex,lean=0,paintOverride=null){
   c.beginPath();c.moveTo(-68,-46);c.lineTo(-50,-63);c.lineTo(-18,-64);c.lineTo(9,-54);c.lineTo(46,-59);c.lineTo(66,-47);c.lineTo(48,-35);c.lineTo(-43,-35);c.closePath();c.fill();
   c.beginPath();c.moveTo(45,-59);c.lineTo(78,-69);c.lineTo(72,-49);c.lineTo(49,-42);c.closePath();c.fill();
  }
- // Seat
  c.fillStyle="#111923";c.beginPath();c.moveTo(-54,-66);c.lineTo(-19,-70);c.lineTo(4,-63);c.lineTo(-7,-56);c.lineTo(-48,-56);c.closePath();c.fill();
- // Tank and fairing highlights
- c.fillStyle="#ffffff";c.globalAlpha=.25;
- c.beginPath();c.moveTo(-41,-60);c.lineTo(-16,-66);c.lineTo(1,-57);c.lineTo(-25,-54);c.closePath();c.fill();
- c.globalAlpha=1;
- // Individual graphics accents
- c.strokeStyle="#eaf8ff";c.globalAlpha=.7;c.lineWidth=2;
- c.beginPath();c.moveTo(-42,-48);c.lineTo(-12,-51);c.lineTo(5,-43);c.stroke();c.globalAlpha=1;
- // Handlebar, headlight, rear light
+ c.fillStyle="#ffffff";c.globalAlpha=.25;c.beginPath();c.moveTo(-41,-60);c.lineTo(-16,-66);c.lineTo(1,-57);c.lineTo(-25,-54);c.closePath();c.fill();c.globalAlpha=1;
+ c.strokeStyle="#eaf8ff";c.globalAlpha=.7;c.lineWidth=2;c.beginPath();c.moveTo(-42,-48);c.lineTo(-12,-51);c.lineTo(5,-43);c.stroke();c.globalAlpha=1;
  c.strokeStyle="#9aabba";c.lineWidth=4;c.beginPath();c.moveTo(52,-72);c.lineTo(69,-82);c.lineTo(86,-78);c.stroke();
  c.fillStyle="#d9f8ff";c.beginPath();c.ellipse(77,-68,8,5,-.4,0,Math.PI*2);c.fill();
  c.fillStyle="#ff5169";c.fillRect(-81,-59,9,4);
- // Rider body and helmet
- c.strokeStyle="#202d3d";c.lineWidth=13;c.lineCap="round";
- c.beginPath();c.moveTo(-25,-66);c.lineTo(5,-92);c.lineTo(40,-79);c.stroke();
+ c.strokeStyle="#202d3d";c.lineWidth=13;c.lineCap="round";c.beginPath();c.moveTo(-25,-66);c.lineTo(5,-92);c.lineTo(40,-79);c.stroke();
  c.strokeStyle="#293d53";c.lineWidth=8;c.beginPath();c.moveTo(-13,-61);c.lineTo(9,-84);c.lineTo(49,-78);c.stroke();
  c.fillStyle=shape%3===0?"#e5edf4":shape%3===1?"#202e42":"#d9e4ed";
  c.beginPath();c.ellipse(7,-106,14,15,-.2,0,Math.PI*2);c.fill();
- c.fillStyle=col;c.beginPath();c.arc(7,-106,14,-.4,2.5);c.strokeStyle=col;c.lineWidth=4;c.stroke();
+ c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.arc(7,-106,14,-.4,2.5);c.stroke();
  c.fillStyle="#172637";c.beginPath();c.moveTo(15,-105);c.lineTo(25,-101);c.lineTo(13,-98);c.closePath();c.fill();
- // Rider arms and legs
  c.strokeStyle="#26394e";c.lineWidth=7;c.beginPath();c.moveTo(10,-88);c.lineTo(48,-78);c.lineTo(69,-80);c.stroke();
  c.beginPath();c.moveTo(-17,-65);c.lineTo(-4,-37);c.lineTo(-26,-22);c.stroke();
  c.beginPath();c.moveTo(0,-65);c.lineTo(20,-39);c.lineTo(2,-23);c.stroke();
@@ -417,6 +372,7 @@ function drawBike(c,x,y,scale,bikeIndex,lean=0,paintOverride=null){
  c.beginPath();c.ellipse(2,-22,10,5,-.2,0,Math.PI*2);c.fill();
  c.restore();
 }
+
 function previewBike(canvas,bikeIndex){
  const c=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
  c.clearRect(0,0,w,h);
@@ -447,7 +403,7 @@ function renderGarage(){
 }
 function renderPaint(){
  $("paintBikeName").textContent=currentBike().name;
- const cv=$("paintPreview");previewBike(cv,selected);
+ previewBike($("paintPreview"),selected);
  $("paintOptions").innerHTML="";
  paints.forEach(col=>{
   const btn=document.createElement("button");btn.className="paint"+(paintOf(selected).toLowerCase()===col.toLowerCase()?" active":"");
@@ -459,6 +415,7 @@ function renderPaint(){
 }
 $("applyColour").addEventListener("click",()=>{paintData[selected]=$("customColour").value;save();renderPaint()});
 $("defaultPaint").addEventListener("click",()=>{delete paintData[selected];save();renderPaint()});
+
 function renderUpgrades(){
  $("upgradeBikeName").textContent=currentBike().name;
  const data=up();
@@ -511,19 +468,19 @@ function updateUI(){
  $("mapName").textContent=maps[mapIndex].name.toUpperCase();
  $("longest").textContent=longest.toFixed(1)+"s";
  $("total").textContent=fmt(total);$("xp").textContent=fmt(xp)+" XP";
- $("paintBikeName").textContent=currentBike().name;
 }
+
 function resetRun(){
- speed=0;angle=0;angularVelocity=0;score=0;sessionTime=0;wheelieTime=0;
- sessionCoins=0;coinProgress=0;scoreRemainder=0;currentTrick="READY TO RIDE";
- trickTimer=0;perfectTime=0;crashed=false;wheelieCounted=false;paused=false;
+ speed=0;angle=0;angularVelocity=0;score=0;wheelieTime=0;
+ sessionCoins=0;scoreRemainder=0;currentTrick="READY TO RIDE";
+ trickTimer=0;crashed=false;wheelieCounted=false;paused=false;
  $("pauseBtn").textContent="Ⅱ PAUSE";
  updateHud();
 }
 function endRun(message){
  if(crashed)return;
  crashed=true;speed=0;
- if(score>best){best=score;bestScore=score}
+ if(score>best){best=Math.floor(score);bestScore=best}
  if(wheelieTime>longest)longest=wheelieTime;
  if(!wheelieCounted&&wheelieTime>.8){total++;wheelieCounted=true}
  xp+=Math.floor(score/20);
@@ -531,6 +488,7 @@ function endRun(message){
  $("trickDisplay").textContent=message;
  $("trickInfo").textContent="Run over • Score "+fmt(score)+" • Press restart to ride again.";
 }
+
 function updateHud(){
  $("score").textContent=fmt(score);
  $("speed").innerHTML=fmt(speed*1.25)+" <small>MPH</small>";
@@ -538,81 +496,160 @@ function updateHud(){
  $("sessionCoins").textContent=fmt(sessionCoins);
  $("trickName").textContent=currentTrick;
  $("trickDisplay").textContent=currentTrick;
- $("balanceStatus").textContent=angle>0?"ADJUST YOUR BALANCE":"FRONT WHEEL DOWN";
- const balance=clamp(50+(angle-39)*2.5,0,100);
+ const balancePoint=39+(up().balance||0)*.7;
+ $("balanceStatus").textContent=angle>0?"FIND THE SWEET SPOT":"FRONT WHEEL DOWN";
+ const balance=clamp(50+(angle-balancePoint)*2.5,0,100);
  $("balanceNeedle").style.left=balance+"%";
+ $("trickInfo").textContent=angle>0?"Keep the angle near "+Math.round(balancePoint)+"° for the best score.":"Use throttle to build speed, then lift the front wheel.";
 }
+
+/* IMPROVED WHEELIE PHYSICS */
 function update(dt){
  if(paused||crashed)return;
+
  const u=up(),power=currentBike().power;
  const gas=keys.w||keys.ArrowUp||touch.gas;
  const brake=keys.s||keys.ArrowDown||touch.brake;
  const back=keys.a||keys.ArrowLeft||touch.back;
  const forward=keys.d||keys.ArrowRight||touch.forward;
+
  const engineBoost=1+(u.engine||0)*.1;
  const balanceBoost=1+(u.balance||0)*.075;
  const brakeBoost=1+(u.brakes||0)*.1;
- if(gas)speed+=dt*(22+power*3)*engineBoost;
- else speed-=dt*2.8;
- if(brake)speed-=dt*15*brakeBoost;
- speed=clamp(speed,0,85);
- if(speed<5){angle=Math.max(0,angle-dt*18);angularVelocity=0}
- else{
-  if(back)angularVelocity+=dt*(45+power*2);
-  if(forward)angularVelocity-=dt*(55*balanceBoost);
-  const natural=-((angle-34)*.65);
-  angularVelocity+=natural*dt;
-  angularVelocity*=Math.pow(.90,dt*60);
-  angle+=angularVelocity*dt;
+
+ // Smooth acceleration and deceleration.
+ const acceleration=gas?(27+power*2.2)*engineBoost:0;
+ const braking=brake?43*brakeBoost:0;
+ const drag=gas?1.5:4.5;
+ speed+= (acceleration-braking-drag)*dt;
+ speed=clamp(speed,0,92);
+
+ // The balance point changes a little with the bike's setup.
+ const balancePoint=39+(u.balance||0)*.7;
+
+ // Throttle gradually lifts the front end.
+ // The effect fades when the bike is nearly stationary.
+ const speedFactor=clamp(speed/38,0,1.35);
+ let torque=0;
+
+ if(speed>4){
+  if(gas)torque+=(17+power*2.2)*speedFactor;
+
+  // Gravity pulls the front down naturally.
+  torque-=Math.sin(angle*Math.PI/180)*10.5;
+
+  // A gentle spring effect helps the bike settle near its balance point.
+  if(angle>5)torque+=(balancePoint-angle)*.20;
+ }
+
+ // Rider input has a smooth, progressive effect.
+ if(back)torque+=57;
+ if(forward)torque-=69;
+
+ // Braking also helps bring the front wheel down.
+ if(brake)torque-=12;
+
+ // More difficult to save the bike at very high angles.
+ if(angle>65)torque-=(angle-65)*.75;
+ if(angle>78)torque-=(angle-78)*1.4;
+
+ // Angular damping stops the bike snapping between angles.
+ angularVelocity+=torque*dt;
+ angularVelocity*=Math.pow(.935,dt*60);
+ angle+=angularVelocity*dt;
+
+ // A little natural front-end drop when the throttle is released.
+ if(!gas&&angle>8)angularVelocity-=dt*1.4;
+
+ // Front wheel touchdown: land smoothly and continue the run.
+ if(angle<5&&angularVelocity<0){
+  angle=Math.max(0,angle);
+  angularVelocity=0;
  }
  angle=clamp(angle,0,100);
- if(angle>=90){endRun("LOOP OUT!");return}
- if(angle>12&&speed>12){
+
+ // Loop-out game limit.
+ if(angle>=90){
+  endRun("LOOP OUT!");
+  return;
+ }
+
+ // Wheelie scoring.
+ if(angle>8&&speed>10){
   wheelieTime+=dt;
-  if(!wheelieCounted&&wheelieTime>.8){total++;wheelieCounted=true}
-  const diff=Math.abs(angle-40);
-  let balanceFactor=diff<5?2.8:diff<12?1.7:diff<22?1:.45;
+
+  if(!wheelieCounted&&wheelieTime>.8){
+   total++;
+   wheelieCounted=true;
+  }
+
+  const difference=Math.abs(angle-balancePoint);
+  let multiplier=.45;
   let trick="LOW WHEELIE";
-  if(angle>=30)trick="BALANCE POINT";
+
+  if(angle>=25)trick="BALANCE POINT";
   if(angle>=49)trick="HIGH WHEELIE";
   if(angle>=68)trick="EXTREME WHEELIE";
-  if(diff<5){trick="PERFECT BALANCE";perfectTime+=dt}
-  else perfectTime=0;
-  if(trick!==currentTrick){currentTrick=trick;trickTimer=1.3}
-  score+=dt*(speed*.48)*balanceFactor;
-  scoreRemainder+=dt*(speed*.48)*balanceFactor;
-  // Coins are deliberately much slower than score.
-  // One coin per 500 score, with no random coin spam.
+
+  if(difference<4){
+   multiplier=3;
+   trick="PERFECT BALANCE";
+  }else if(difference<9){
+   multiplier=2;
+  }else if(difference<17){
+   multiplier=1.3;
+  }
+
+  if(trick!==currentTrick){
+   currentTrick=trick;
+   trickTimer=1.3;
+  }
+
+  score+=dt*speed*.48*multiplier;
+  scoreRemainder+=dt*speed*.48*multiplier;
+
+  // Slow coin earning: 1 coin per 500 score.
   const newCoins=Math.floor(scoreRemainder/500);
   if(newCoins>0){
-   scoreRemainder-=newCoins*500;coins+=newCoins;earned+=newCoins;
-   sessionCoins+=newCoins;save();updateUI();
+   scoreRemainder-=newCoins*500;
+   coins+=newCoins;
+   earned+=newCoins;
+   sessionCoins+=newCoins;
+   save();updateUI();
   }
  }else{
-  if(angle<8){currentTrick="READY TO RIDE";perfectTime=0}
-  wheelieTime=0;wheelieCounted=false;
+  if(angle<=8){
+   currentTrick="READY TO RIDE";
+   wheelieTime=0;
+   wheelieCounted=false;
+  }
  }
+
  if(trickTimer>0)trickTimer-=dt;
- if(trickTimer<=0&&angle>12&&currentTrick!=="PERFECT BALANCE")currentTrick="KEEP IT STEADY";
- if(angle<12&&speed>10){angle=Math.max(0,angle);currentTrick="LIFT THE FRONT"}
- if(score>best){best=Math.floor(score)}
- world+=speed*dt*.9;
+ if(trickTimer<=0&&angle>8&&currentTrick!=="PERFECT BALANCE"){
+  currentTrick="KEEP IT STEADY";
+ }
+
+ if(score>best)best=Math.floor(score);
  updateHud();
 }
+
 function drawBackground(){
  const m=maps[mapIndex],c=ctx;
- const sky=c.createLinearGradient(0,0,0,groundY);sky.addColorStop(0,m.sky);sky.addColorStop(1,"#d2d9d4");
+ const sky=c.createLinearGradient(0,0,0,groundY);
+ sky.addColorStop(0,m.sky);sky.addColorStop(1,"#d2d9d4");
  c.fillStyle=sky;c.fillRect(0,0,W,H);
- // Sun and atmospheric haze
- c.globalAlpha=.45;c.fillStyle="#fff4cf";c.beginPath();c.arc(790,95,43,0,Math.PI*2);c.fill();c.globalAlpha=1;
- // Distant hills
+ c.globalAlpha=.45;c.fillStyle="#fff4cf";
+ c.beginPath();c.arc(790,95,43,0,Math.PI*2);c.fill();c.globalAlpha=1;
+
  c.fillStyle="#526f70";c.beginPath();c.moveTo(0,300);
  for(let x=0;x<=W;x+=90)c.lineTo(x,240+Math.sin((x+world*.1)*.009)*36+Math.cos(x*.018)*17);
  c.lineTo(W,groundY);c.lineTo(0,groundY);c.fill();
+
  c.fillStyle="#42634e";c.beginPath();c.moveTo(0,340);
  for(let x=0;x<=W;x+=70)c.lineTo(x,285+Math.sin((x+world*.18)*.012)*28);
  c.lineTo(W,groundY);c.lineTo(0,groundY);c.fill();
- // Trees/buildings in parallax
+
  for(let i=0;i<18;i++){
   let x=((i*105-world*.45)%(W+150)+W+150)%(W+150)-50;
   let y=300+(i%3)*13;
@@ -620,35 +657,58 @@ function drawBackground(){
   c.beginPath();c.moveTo(x,y-85);c.lineTo(x-30,y-10);c.lineTo(x+30,y-10);c.closePath();c.fill();
   c.fillRect(x-4,y-12,8,28);
  }
- // Road
  c.fillStyle=m.ground;c.fillRect(0,groundY,W,H-groundY);
  c.fillStyle=m.road;c.fillRect(0,groundY+13,W,H-groundY-13);
  c.fillStyle="#d5d3c5";c.fillRect(0,groundY+11,W,4);
- c.fillStyle="#d5d3c5";c.fillRect(0,H-13,W,4);
+ c.fillRect(0,H-13,W,4);
  c.strokeStyle="#d7d4bf";c.lineWidth=4;c.setLineDash([55,45]);c.lineDashOffset=-world*1.3;
  c.beginPath();c.moveTo(0,groundY+95);c.lineTo(W,groundY+95);c.stroke();c.setLineDash([]);
- // Road texture
  c.globalAlpha=.18;c.fillStyle="#d9e0e5";
- for(let i=0;i<24;i++){let x=((i*79-world*1.4)%(W+20)+W+20)%(W+20);c.fillRect(x,groundY+42+(i%4)*23,18,2)}
+ for(let i=0;i<24;i++){
+  let x=((i*79-world*1.4)%(W+20)+W+20)%(W+20);
+  c.fillRect(x,groundY+42+(i%4)*23,18,2);
+ }
  c.globalAlpha=1;
 }
+
 function draw(){
- ctx.clearRect(0,0,W,H);drawBackground();
- // Ground shadow stays on the ground and does not rotate with the bike.
- const bikeX=475,bikeGround=groundY+48;
- ctx.save();ctx.globalAlpha=.32;ctx.fillStyle="#05090e";
- ctx.beginPath();ctx.ellipse(bikeX+15,bikeGround+8,125,15,0,0,Math.PI*2);ctx.fill();ctx.restore();
- // Bike rises around its rear wheel pivot as the front lifts.
- const lift=Math.sin(Math.min(angle,88)*Math.PI/180)*92;
- const bikeY=bikeGround-lift;
- const wheelieLean=angle*Math.PI/180;
- ctx.save();ctx.translate(bikeX,bikeY);
- drawBike(ctx,0,0,1.05,selected,wheelieLean,paintOf(selected));
+ ctx.clearRect(0,0,W,H);
+ drawBackground();
+
+ // Ground shadow remains on the ground while the bike rotates.
+ const pivotX=378;
+ const rearWheelY=groundY+48;
+
+ ctx.save();
+ ctx.globalAlpha=.32;
+ ctx.fillStyle="#05090e";
+ ctx.beginPath();
+ ctx.ellipse(pivotX+100,rearWheelY+8,125,15,0,0,Math.PI*2);
+ ctx.fill();
  ctx.restore();
- // Rear tyre contact marker
- ctx.fillStyle="#eafaff";ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(bikeX-97,bikeGround,3,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
- // Speed streaks
- if(speed>40){ctx.globalAlpha=.18;ctx.strokeStyle="#e4f7ff";ctx.lineWidth=2;for(let i=0;i<8;i++){let y=250+i*15;ctx.beginPath();ctx.moveTo(30+i*17,y);ctx.lineTo(130+i*17,y);ctx.stroke()}ctx.globalAlpha=1}
+
+ // Pivot the bike around its rear axle, not its centre.
+ // This keeps the rear wheel in contact with the road.
+ ctx.save();
+ ctx.translate(pivotX,rearWheelY);
+ const lift=Math.sin(Math.min(angle,89)*Math.PI/180)*0;
+ ctx.rotate(-angle*Math.PI/180);
+ drawBike(ctx,92,0,1.05,selected,0,paintOf(selected));
+ ctx.restore();
+
+ // Rear tyre contact marker.
+ ctx.fillStyle="#eafaff";ctx.globalAlpha=.7;
+ ctx.beginPath();ctx.arc(pivotX,rearWheelY,3,0,Math.PI*2);ctx.fill();
+ ctx.globalAlpha=1;
+
+ if(speed>40){
+  ctx.globalAlpha=.18;ctx.strokeStyle="#e4f7ff";ctx.lineWidth=2;
+  for(let i=0;i<8;i++){
+   let y=250+i*15;ctx.beginPath();ctx.moveTo(30+i*17,y);ctx.lineTo(130+i*17,y);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+ }
+
  if(paused||crashed){
   ctx.fillStyle="#06101caa";ctx.fillRect(0,0,W,H);
   ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px Arial";
@@ -657,10 +717,16 @@ function draw(){
   ctx.fillText(paused?"PRESS P TO CONTINUE":"PRESS RESTART TO RIDE AGAIN",W/2,H/2+30);
  }
 }
+
 function loop(timestamp){
- const dt=Math.min((timestamp-lastFrame)/1000||0,.035);lastFrame=timestamp;
- update(dt);draw();requestAnimationFrame(loop);
+ const dt=Math.min((timestamp-lastFrame)/1000||0,.035);
+ lastFrame=timestamp;
+ update(dt);
+ world+=speed*dt*.9;
+ draw();
+ requestAnimationFrame(loop);
 }
+
 document.querySelectorAll("[data-control]").forEach(btn=>{
  const control=btn.dataset.control;
  const down=e=>{e.preventDefault();touch[control]=true;btn.classList.add("pressed")};
@@ -668,18 +734,36 @@ document.querySelectorAll("[data-control]").forEach(btn=>{
  btn.addEventListener("pointerdown",down);
  ["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev,upEvent));
 });
+
 window.addEventListener("keydown",e=>{
  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
  keys[e.key.toLowerCase()]=true;keys[e.key]=true;
  if(e.key.toLowerCase()==="p"&&!e.repeat)togglePause();
 });
-window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;keys[e.key]=false});
-window.addEventListener("blur",()=>{keys={};Object.keys(touch).forEach(k=>touch[k]=false)});
-function togglePause(){if(crashed)return;paused=!paused;$("pauseBtn").textContent=paused?"▶ RESUME":"Ⅱ PAUSE"}
+window.addEventListener("keyup",e=>{
+ keys[e.key.toLowerCase()]=false;keys[e.key]=false;
+});
+window.addEventListener("blur",()=>{
+ keys={};Object.keys(touch).forEach(k=>touch[k]=false);
+});
+function togglePause(){
+ if(crashed)return;
+ paused=!paused;
+ $("pauseBtn").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
+}
 $("pauseBtn").addEventListener("click",togglePause);
 $("restartBtn").addEventListener("click",resetRun);
-$("resetBikeBtn").addEventListener("click",()=>{speed=0;angle=0;angularVelocity=0;currentTrick="READY TO RIDE";updateHud()});
-updateUI();renderGarage();renderPaint();renderUpgrades();renderMaps();renderRecords();resetRun();
+$("resetBikeBtn").addEventListener("click",()=>{
+ speed=0;angle=0;angularVelocity=0;currentTrick="READY TO RIDE";updateHud();
+});
+
+updateUI();
+renderGarage();
+renderPaint();
+renderUpgrades();
+renderMaps();
+renderRecords();
+resetRun();
 requestAnimationFrame(loop);
 setInterval(()=>{save();updateUI()},5000);
 })();
