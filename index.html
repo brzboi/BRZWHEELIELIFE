@@ -5,525 +5,891 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>brz's Wheelie Life 2.0</title>
+<title>brz's Wheelie Life 3.0</title>
 <style>
 *{box-sizing:border-box}
-:root{--cyan:#16d9f5;--panel:#111a2c;--line:#273c59;--muted:#91a9c6}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{background:linear-gradient(110deg,#101a2d,#142642);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--cyan);position:sticky;top:0;z-index:5}
-header h1{margin:0;color:var(--cyan);letter-spacing:2px;font-size:clamp(18px,4vw,27px)}
-header small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:13px 12px;max-width:1100px;margin:auto}
-.stat{background:linear-gradient(145deg,#16243b,#0d1728);border:1px solid #2b4260;padding:11px 5px;border-radius:13px;text-align:center}
-.stat label{font-size:10px;color:var(--muted);letter-spacing:1px}
-.stat strong{display:block;font-size:22px;color:var(--cyan);margin-top:5px}
-.game-wrap{max-width:1200px;margin:auto;padding:0 10px}
-.canvas-frame{position:relative;border-radius:16px;overflow:hidden;border:1px solid #385a7c;box-shadow:0 12px 35px #0008;background:#248ec8}
-canvas{display:block;width:100%;height:420px;touch-action:none}
-#message{text-align:center;padding:11px;color:var(--cyan);font-weight:bold;min-height:39px;font-size:15px}
-.panel{max-width:1100px;margin:13px auto;padding:16px;background:linear-gradient(145deg,#141f33,#0d1728);border:1px solid var(--line);border-radius:16px}
-.panel h2{margin:0 0 13px;color:var(--cyan);font-size:18px}
-button{background:linear-gradient(145deg,#203653,#14243a);color:white;border:1px solid #38516e;border-bottom:4px solid var(--cyan);border-radius:11px;padding:12px 15px;font-weight:bold;font-size:13px;cursor:pointer;touch-action:manipulation}
-button:hover{filter:brightness(1.2)}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.4;cursor:not-allowed}
-button.primary{background:linear-gradient(120deg,#16d9f5,#0b91c8);color:#07111d}
-button.selected{border-color:var(--cyan);background:#075b75}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:700px;margin:12px auto;padding:0 10px}
-.controls button{min-height:65px;font-size:15px;user-select:none;-webkit-user-select:none;touch-action:none}
-#gas,#brake{grid-column:span 2;font-size:17px}
-#gas{background:linear-gradient(110deg,#087eab,#05b9d6);border-bottom-color:#63efff}
-#brake{background:linear-gradient(110deg,#a51f32,#e13c52);border-bottom-color:#ff8292}
-.options,.paint-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.bike-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px}
-.bike-option{min-width:0;text-align:left;line-height:1.45;padding:11px;background:linear-gradient(145deg,#1b2b43,#101c2e)}
-.bike-option.selected{background:linear-gradient(145deg,#075b75,#123c58);border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
-.bike-name{display:block;font-size:13px}
-.bike-type,.bike-price{display:block;font-size:10px;color:#b5c8dc;font-weight:normal}
-.bike-swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1px solid #fff8}
-.help{text-align:center;color:#8ba3bd;font-size:12px;line-height:1.6;padding:8px}
-input[type=color]{width:58px;height:44px;background:#1b2b43;border:1px solid #38516e;border-radius:8px;padding:3px}
-input[type=text]{background:#081321;color:white;border:1px solid #38516e;border-radius:8px;padding:12px;width:120px;font-weight:bold}
-.record-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.record{background:#0b1423;border:1px solid #253c59;padding:12px;border-radius:10px;color:var(--muted);font-size:12px}
-.record strong{display:block;color:white;font-size:19px;margin-top:5px}
-.upgrade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.upgrade{background:#0b1423;border:1px solid #253c59;border-radius:12px;padding:13px}
-.upgrade strong{color:var(--cyan);display:block;margin-bottom:6px}
-.upgrade p{color:var(--muted);font-size:12px;min-height:32px}
-.progress{height:9px;background:#26364a;border-radius:9px;overflow:hidden;margin:9px 0}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,#087eab,#16d9f5)}
-.mission{background:linear-gradient(120deg,#10354b,#14243a);border:1px solid #167b9c;border-radius:12px;padding:14px}
-.mission strong{color:var(--cyan)}
-@media(max-width:560px){
- canvas{height:330px}.stats{gap:5px;padding:8px}.stat{padding:9px 2px}.stat strong{font-size:17px}
- header{padding:11px}.panel{margin:9px 8px;padding:12px}.bike-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- button{padding:11px 9px}
+:root{
+ --cyan:#16d9f5;
+ --blue:#168bff;
+ --panel:#111a2c;
+ --panel2:#17243a;
+ --line:#273c59;
+ --muted:#91a9c4;
+ --white:#f3f8ff;
+ --green:#43e69a;
+ --red:#ff5572;
+ --gold:#ffd166;
+}
+body{
+ margin:0;background:#080d18;color:var(--white);
+ font-family:Arial,sans-serif;overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+header{
+ padding:17px 20px;background:#0c1525;
+ border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-weight:1000;font-size:23px;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.header-right{display:flex;gap:10px;align-items:center}
+.pill{
+ background:#172943;border:1px solid #34516f;
+ border-radius:30px;padding:9px 13px;font-weight:bold;
+}
+main{max-width:1250px;margin:auto;padding:18px}
+.panel{
+ background:linear-gradient(145deg,#142139,#0e192a);
+ border:1px solid var(--line);border-radius:17px;
+ padding:16px;margin-bottom:16px;
+ box-shadow:0 10px 30px #0003;
+}
+h2{font-size:18px;margin:0 0 13px}
+h3{margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.game-layout{
+ display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:15px;
+}
+canvas{
+ width:100%;height:auto;display:block;
+ border-radius:13px;background:#8ac9e8;
+ border:1px solid #34516f;
+}
+.hud{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+ margin-top:10px;
+}
+.hudbox{
+ background:#0b1423;border:1px solid var(--line);
+ border-radius:11px;padding:10px;text-align:center;
+}
+.hudbox strong{display:block;font-size:21px;color:var(--cyan)}
+.hudbox span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.side-stat{
+ background:#0b1423;border:1px solid var(--line);
+ padding:12px;border-radius:12px;margin-bottom:9px;
+}
+.side-stat strong{color:var(--cyan);font-size:21px;display:block}
+.controls{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+ margin-top:12px;
+}
+.control{
+ min-height:65px;border:1px solid #34516f;
+ background:#172943;color:white;border-radius:13px;
+ font-weight:bold;touch-action:none;user-select:none;
+}
+.control:active,.control.active{background:#087f9e;border-color:var(--cyan)}
+.control span{display:block;font-size:11px;color:#a9c4dc;margin-top:4px}
+.primary{
+ border:0;background:linear-gradient(110deg,#00bcd4,#168bff);
+ color:#00101c;font-weight:900;border-radius:11px;padding:12px 16px;
+}
+.secondary{
+ border:1px solid #34516f;background:#172943;color:white;
+ border-radius:11px;padding:11px 14px;font-weight:bold;
+}
+.danger{background:#442033;border-color:#8c3856;color:#ffdbe4}
+.button-row{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.tab{
+ background:#101d30;color:#b9cce0;border:1px solid var(--line);
+ padding:10px 13px;border-radius:10px;font-weight:bold;
+}
+.tab.active{background:#07536a;color:white;border-color:var(--cyan)}
+.bike-grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:11px;
+}
+.bike-card{
+ background:#0b1525;border:1px solid var(--line);
+ border-radius:13px;padding:12px;min-width:0;
+}
+.bike-card.selected{border:2px solid var(--cyan);background:#102b3c}
+.bike-icon{
+ height:85px;display:flex;align-items:center;justify-content:center;
+ font-size:55px;background:linear-gradient(135deg,#172c43,#0c1728);
+ border-radius:10px;margin-bottom:10px;
+}
+.bike-card strong{display:block;margin-bottom:5px}
+.bike-card .small{min-height:28px}
+.bike-card button{width:100%;margin-top:9px}
+.locked{opacity:.75}
+.progress{
+ height:8px;background:#26374c;border-radius:20px;overflow:hidden;margin-top:8px;
+}
+.progress div{height:100%;background:var(--cyan);width:0%}
+.shop-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;
+}
+.shop-item{background:#0b1525;border:1px solid var(--line);padding:13px;border-radius:12px}
+.shop-item button{width:100%;margin-top:10px}
+select,input[type=color]{
+ background:#101d30;color:white;border:1px solid #34516f;
+ padding:10px;border-radius:9px;
+}
+input[type=color]{height:42px;width:60px;padding:3px}
+#toast{
+ position:fixed;left:50%;bottom:25px;transform:translateX(-50%);
+ background:#102c40;border:1px solid var(--cyan);padding:12px 18px;
+ border-radius:12px;z-index:99;font-weight:bold;
+ opacity:0;pointer-events:none;transition:.2s;
+}
+#toast.show{opacity:1}
+#crashOverlay{
+ display:none;position:absolute;inset:0;background:#07101dcc;
+ border-radius:13px;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;z-index:3;
+}
+.canvas-wrap{position:relative}
+#crashOverlay h2{font-size:35px;color:var(--red)}
+#crashOverlay p{color:#d5e4f3}
+.challenge{
+ border:1px solid #66552c;background:#2b2617;
+ padding:13px;border-radius:12px;margin-bottom:12px;
+}
+.weather-label{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#7189a4;padding:25px;font-size:12px}
+@media(max-width:850px){
+ .game-layout{grid-template-columns:1fr}
+ .side-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+ .side-stat{margin:0}
+}
+@media(max-width:550px){
+ main{padding:10px}
+ header{padding:13px}
+ .logo{font-size:17px}
+ .hud{grid-template-columns:repeat(2,1fr)}
+ .controls{grid-template-columns:repeat(2,1fr)}
+ .side-panel{grid-template-columns:repeat(2,1fr)}
+ .bike-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
 <body>
 <header>
- <div><h1>🏍️ WHEELIE LIFE</h1><small>THE ULTIMATE WHEELIE ARCADE · V2.0</small></div>
- <button onclick="togglePause()" id="pause">Ⅱ PAUSE</button>
+ <div class="logo">🏁 WHEELIE <span>LIFE 3.0</span></div>
+ <div class="header-right">
+  <div class="pill">🪙 <span id="topCoins">0</span></div>
+  <div class="pill">⭐ <span id="topLevel">1</span></div>
+ </div>
 </header>
 
-<div class="stats">
- <div class="stat"><label>DISTANCE</label><strong id="distance">0m</strong></div>
- <div class="stat"><label>COINS</label><strong id="coins">0</strong></div>
- <div class="stat"><label>BEST</label><strong id="best">0m</strong></div>
- <div class="stat"><label>SPEED</label><strong id="speed">0</strong></div>
-</div>
-
-<div class="game-wrap"><div class="canvas-frame"><canvas id="game"></canvas></div></div>
-<div id="message">READY TO RIDE?</div>
-
-<div class="controls">
- <button id="lean">⬅ LEAN BACK</button>
- <button id="balance">LEAN FORWARD ➡</button>
- <button id="gas">🚀 ACCELERATE</button>
- <button id="brake">🛑 BRAKE</button>
-</div>
-
-<div class="panel">
- <h2>🏁 GAME CONTROL</h2>
- <div class="options">
-  <button class="primary" onclick="startGame()">▶ START / RESTART</button>
-  <button onclick="togglePause()">Ⅱ PAUSE</button>
- </div>
- <p class="help">W / ↑ Accelerate · S / ↓ Brake · A / ← Lean back · D / → Lean forward · P Pause</p>
-</div>
-
-<div class="panel">
- <h2>🌍 RIDE LOCATIONS</h2>
- <div class="options" id="mapButtons">
-  <button onclick="setMap('country')" id="map-country" class="selected">🌳 COUNTRY ROAD</button>
-  <button onclick="setMap('city')" id="map-city">🌆 CITY</button>
-  <button onclick="setMap('dirt')" id="map-dirt">⛰️ DIRT TRACK</button>
- </div>
- <p class="help" id="mapInfo">A peaceful country road.</p>
-</div>
-
-<div class="panel">
- <h2>🏍️ BIKE GARAGE</h2>
- <div class="bike-grid" id="bikeOptions"></div>
- <div id="garageInfo" class="help">Choose your bike.</div>
-</div>
-
-<div class="panel">
- <h2>🔧 PERFORMANCE UPGRADES</h2>
- <p class="help" style="text-align:left">Upgrades are saved and apply to every bike.</p>
- <div class="upgrade-grid">
-  <div class="upgrade">
-   <strong>🚀 ENGINE</strong><p>Improves acceleration and top speed.</p>
-   <div class="progress"><span id="engineBar"></span></div>
-   <div id="engineLevel" class="help"></div>
-   <button onclick="buyUpgrade('engine')" id="engineBuy">UPGRADE</button>
+<main>
+ <section class="panel">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+   <div>
+    <h2>🏍️ RIDE SESSION</h2>
+    <div class="small">Build your wheelie, hold your balance and beat your records.</div>
+   </div>
+   <div class="button-row">
+    <button class="secondary" id="pauseBtn">Ⅱ PAUSE</button>
+    <button class="secondary" id="resetBtn">↻ RESTART</button>
+   </div>
   </div>
-  <div class="upgrade">
-   <strong>⚖️ BALANCE</strong><p>Makes balancing your wheelie easier.</p>
-   <div class="progress"><span id="balanceBar"></span></div>
-   <div id="balanceLevel" class="help"></div>
-   <button onclick="buyUpgrade('balance')" id="balanceBuy">UPGRADE</button>
+
+  <div class="game-layout">
+   <div>
+    <div class="canvas-wrap">
+     <canvas id="game" width="960" height="440"></canvas>
+     <div id="crashOverlay">
+      <h2>LOOP OUT!</h2>
+      <p>Your ride is over. Give it another go.</p>
+      <button class="primary" id="recoverBtn">TRY AGAIN</button>
+     </div>
+    </div>
+
+    <div class="hud">
+     <div class="hudbox"><strong id="speed">0</strong><span>KM/H</span></div>
+     <div class="hudbox"><strong id="angle">0°</strong><span>ANGLE</span></div>
+     <div class="hudbox"><strong id="distance">0m</strong><span>DISTANCE</span></div>
+     <div class="hudbox"><strong id="score">0</strong><span>TRICK SCORE</span></div>
+    </div>
+
+    <div class="controls">
+     <button class="control" data-control="gas">⬆ GAS<span>W / ↑</span></button>
+     <button class="control" data-control="back">↶ LEAN BACK<span>A / ←</span></button>
+     <button class="control" data-control="forward">↷ LEAN FORWARD<span>D / →</span></button>
+     <button class="control" data-control="brake">⬇ BRAKE<span>S / ↓</span></button>
+    </div>
+    <div class="small" style="margin-top:9px">Keyboard: W accelerate · A lean back · D lean forward · S brake · P pause</div>
+   </div>
+
+   <div class="side-panel">
+    <div class="side-stat"><span class="small">BEST WHEELIE</span><strong id="best">0m</strong></div>
+    <div class="side-stat"><span class="small">LONGEST RIDE</span><strong id="longest">0m</strong></div>
+    <div class="side-stat"><span class="small">TOTAL DISTANCE</span><strong id="total">0m</strong></div>
+    <div class="side-stat"><span class="small">TOTAL EARNED</span><strong id="earned">0</strong></div>
+    <div class="side-stat"><span class="small">CURRENT COMBO</span><strong id="combo">x1</strong></div>
+    <div class="side-stat"><span class="small">CURRENT BIKE</span><strong id="currentBike" style="font-size:15px">Street Bike</strong></div>
+   </div>
   </div>
-  <div class="upgrade">
-   <strong>🛑 BRAKES</strong><p>Improves braking power.</p>
-   <div class="progress"><span id="brakesBar"></span></div>
-   <div id="brakesLevel" class="help"></div>
-   <button onclick="buyUpgrade('brakes')" id="brakesBuy">UPGRADE</button>
+ </section>
+
+ <section class="panel">
+  <h2>🌍 MAP SELECT</h2>
+  <div class="tabs" id="mapTabs">
+   <button class="tab active" data-map="country">🌳 Country Road</button>
+   <button class="tab" data-map="city">🌆 City</button>
+   <button class="tab" data-map="dirt">🏜️ Dirt Track</button>
   </div>
- </div>
-</div>
+  <div class="small" id="mapDescription">Open country road with rolling hills and trees.</div>
+ </section>
 
-<div class="panel">
- <h2>🎨 CUSTOM PAINT SHOP</h2>
- <p class="help" style="text-align:left">Each bike keeps its own paint colour.</p>
- <div class="paint-row">
-  <label for="bikePaint">Colour</label>
-  <input type="color" id="bikePaint" value="#ef3340">
-  <input type="text" id="bikeHex" value="#EF3340" maxlength="7" aria-label="Hex colour">
-  <button class="primary" onclick="applyPaint()">APPLY PAINT</button>
-  <button onclick="resetPaint()">RESET COLOUR</button>
- </div>
- <div id="paintInfo" class="help" style="text-align:left">Choose a colour and apply it.</div>
-</div>
+ <section class="panel">
+  <h2>🎯 DAILY CHALLENGE</h2>
+  <div class="challenge">
+   <strong id="missionTitle">Wheelie Warrior</strong>
+   <p class="small" id="missionDescription">Ride 100 metres in one wheelie.</p>
+   <div class="progress"><div id="missionProgress"></div></div>
+   <div style="display:flex;justify-content:space-between;margin-top:9px;align-items:center">
+    <span class="small" id="missionStatus">0 / 100m</span>
+    <button class="primary" id="claimMission">CLAIM 250 🪙</button>
+   </div>
+  </div>
+ </section>
 
-<div class="panel">
- <h2>🎯 DAILY CHALLENGE</h2>
- <div class="mission">
-  <strong id="missionTitle">WHEELIE CHALLENGE</strong>
-  <p id="missionText">Complete a 100m wheelie in one ride.</p>
-  <div class="progress"><span id="missionBar"></span></div>
-  <div id="missionProgress" class="help">0 / 100m</div>
-  <strong id="missionReward">REWARD: 250 COINS</strong>
- </div>
-</div>
+ <section class="panel">
+  <h2>🏍️ BIKE GARAGE</h2>
+  <div class="small" style="margin-bottom:12px">Unlock bikes, choose your ride and customise its paint.</div>
+  <div class="tabs">
+   <button class="tab active" data-filter="all">ALL BIKES</button>
+   <button class="tab" data-filter="street">STREET</button>
+   <button class="tab" data-filter="sport">SPORT</button>
+   <button class="tab" data-filter="electric">E-BIKES</button>
+   <button class="tab" data-filter="dirt">DIRT BIKES</button>
+  </div>
+  <div class="bike-grid" id="bikeGrid"></div>
+ </section>
 
-<div class="panel">
- <h2>🏆 YOUR RECORDS</h2>
- <div class="record-grid">
-  <div class="record">Longest wheelie<strong id="longest">0m</strong></div>
-  <div class="record">Total distance<strong id="total">0m</strong></div>
-  <div class="record">Total coins earned<strong id="earned">0</strong></div>
-  <div class="record">Bikes unlocked<strong id="unlockedCount">1</strong></div>
-  <div class="record">Best trick score<strong id="bestScore">0</strong></div>
-  <div class="record">Upgrades bought<strong id="upgradeCount">0</strong></div>
- </div>
-</div>
+ <section class="panel">
+  <h2>🎨 PAINT SHOP</h2>
+  <div class="button-row" style="align-items:center">
+   <div>
+    <div class="small">Choose your bike colour</div>
+    <input type="color" id="paintPicker" value="#16d9f5">
+   </div>
+   <button class="primary" id="applyPaint">APPLY PAINT</button>
+   <button class="secondary" id="defaultPaint">DEFAULT COLOUR</button>
+  </div>
+  <p class="small">Paint is saved separately for each bike.</p>
+ </section>
+
+ <section class="panel">
+  <h2>⚙️ PERFORMANCE UPGRADES</h2>
+  <div class="shop-grid" id="upgradeGrid"></div>
+ </section>
+
+ <section class="panel">
+  <h2>🏆 RIDER PROGRESSION</h2>
+  <div style="display:flex;justify-content:space-between">
+   <strong id="rankName">Rookie Rider</strong>
+   <span class="small" id="rankProgressText">0 / 500 XP</span>
+  </div>
+  <div class="progress"><div id="rankProgress"></div></div>
+  <p class="small">Earn XP by riding, scoring tricks and completing challenges.</p>
+ </section>
+
+ <section class="panel">
+  <h2>🌤️ WORLD SETTINGS</h2>
+  <div class="button-row" style="align-items:center">
+   <label class="small">Weather</label>
+   <select id="weatherSelect">
+    <option value="sunny">☀️ Sunny</option>
+    <option value="cloudy">☁️ Cloudy</option>
+    <option value="rain">🌧️ Rain</option>
+   </select>
+   <label class="small">Time</label>
+   <select id="timeSelect">
+    <option value="day">🌞 Day</option>
+    <option value="sunset">🌅 Sunset</option>
+    <option value="night">🌙 Night</option>
+   </select>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>💾 SAVE DATA</h2>
+  <div class="button-row">
+   <button class="secondary" id="saveBtn">SAVE GAME</button>
+   <button class="secondary" id="soundBtn">🔊 SOUND ON</button>
+  </div>
+  <p class="small">Your progress saves automatically in this browser.</p>
+ </section>
+</main>
+<footer>WHEELIE LIFE 3.0 · Made for the game · Ride safe in real life.</footer>
+<div id="toast"></div>
 
 <script>
+(() => {
 "use strict";
-const $=id=>document.getElementById(id);
-const canvas=$("game"),ctx=canvas.getContext("2d");
-let W=0,H=0,ground=0,dpr=1;
-let running=false,paused=false,gameOver=false;
-let distance=0,speed=0,tilt=0,tiltVelocity=0;
-let wheelieDistance=0,combo=0,score=0,bestScore=Number(localStorage.wlBestScore||0);
-let coins=Number(localStorage.wlCoins||0);
-let best=Number(localStorage.wlBest||0);
-let longest=Number(localStorage.wlLongest||0);
-let total=Number(localStorage.wlTotal||0);
-let earned=Number(localStorage.wlEarned||0);
-let bike=Number(localStorage.wlBike||0);
-let unlocked=safeJSON(localStorage.wlUnlocked,"[0]");
-let paints=safeJSON(localStorage.wlPaints,"{}");
-let upgrades=safeJSON(localStorage.wlUpgrades,'{"engine":0,"balance":0,"brakes":0}');
-let map=localStorage.wlMap||"country";
-let gas=false,back=false,forward=false,braking=false;
-let lastTime=0,roadOffset=0,worldTime=0;
-let particles=[],floatingTexts=[],clouds=[];
-let missionProgress=0,missionDone=localStorage.wlMissionDone||"";
-const bikes=[
- {name:"Street Bike",type:"Street",style:"street",color:"#ef3340",boost:1,price:0},
- {name:"Sport Bike",type:"Sport",style:"sport",color:"#168cff",boost:1.15,price:100},
- {name:"Superbike",type:"Superbike",style:"sport",color:"#a855f7",boost:1.3,price:250},
- {name:"Surron Light Bee X",type:"Electric",style:"electric",color:"#facc15",boost:1.4,price:450},
- {name:"Surron Ultra Bee",type:"Electric",style:"electric",color:"#22c55e",boost:1.6,price:700},
- {name:"Surron Storm Bee",type:"Electric",style:"electric",color:"#ef4444",boost:1.8,price:1000},
- {name:"Talaria Sting R",type:"Electric",style:"electric",color:"#22c55e",boost:1.5,price:600},
- {name:"E Ride Pro SS",type:"Electric",style:"electric",color:"#e5e7eb",boost:1.7,price:900},
- {name:"Rawrr Mantis",type:"Electric",style:"electric",color:"#f97316",boost:1.8,price:1200},
- {name:"Stark VARG",type:"Electric",style:"electric",color:"#ef4444",boost:2.2,price:1800},
- {name:"KTM Freeride E",type:"Electric",style:"electric",color:"#f97316",boost:1.9,price:1500},
- {name:"Yamaha YZ250F",type:"Dirt Bike",style:"dirt",color:"#168cff",boost:1.9,price:1600},
- {name:"Honda CRF450R",type:"Dirt Bike",style:"dirt",color:"#ef3340",boost:2,price:1900},
- {name:"Kawasaki KX450",type:"Dirt Bike",style:"dirt",color:"#22c55e",boost:2.1,price:2200},
- {name:"KTM 250 SX-F",type:"Dirt Bike",style:"dirt",color:"#f97316",boost:2.2,price:2500},
- {name:"Husqvarna FC 450",type:"Dirt Bike",style:"dirt",color:"#38bdf8",boost:2.3,price:2800},
- {name:"GasGas MC 450F",type:"Dirt Bike",style:"dirt",color:"#ef4444",boost:2.4,price:3000},
- {name:"Talaria XXX",type:"Electric",style:"electric",color:"#eab308",boost:1.8,price:1400},
- {name:"Talaria MX5",type:"Electric",style:"electric",color:"#22c55e",boost:2.2,price:2100},
- {name:"Ventus One",type:"Electric",style:"electric",color:"#a855f7",boost:2.5,price:2800},
- {name:"Stark VARG EX",type:"Electric",style:"electric",color:"#ef4444",boost:2.8,price:3800},
- {name:"BRZ 72V",type:"Custom Electric",style:"electric",color:"#00e5ff",boost:3,price:4500}
+
+const $ = id => document.getElementById(id);
+const canvas = $("game");
+const ctx = canvas.getContext("2d");
+
+const bikes = [
+ {name:"Street Bike",type:"street",price:0,power:1,colour:"#16d9f5",emoji:"🏍️"},
+ {name:"Sport Bike",type:"sport",price:500,power:1.15,colour:"#ff475f",emoji:"🏍️"},
+ {name:"Superbike",type:"sport",price:1800,power:1.3,colour:"#ffd166",emoji:"🏍️"},
+ {name:"Surron Light Bee X",type:"electric",price:3000,power:1.4,colour:"#f4f4f4",emoji:"⚡"},
+ {name:"Surron Ultra Bee",type:"electric",price:5500,power:1.55,colour:"#e5e5e5",emoji:"⚡"},
+ {name:"Surron Storm Bee",type:"electric",price:8500,power:1.7,colour:"#d5d5d5",emoji:"⚡"},
+ {name:"Talaria Sting R",type:"electric",price:11000,power:1.8,colour:"#d9e3e8",emoji:"⚡"},
+ {name:"E Ride Pro SS",type:"electric",price:14500,power:1.9,colour:"#d8e5ee",emoji:"⚡"},
+ {name:"Rawrr Mantis",type:"electric",price:18000,power:2,colour:"#d8e8e8",emoji:"⚡"},
+ {name:"Stark VARG",type:"electric",price:23000,power:2.15,colour:"#eeeeee",emoji:"⚡"},
+ {name:"KTM Freeride E",type:"electric",price:27000,power:2.25,colour:"#ff8a00",emoji:"⚡"},
+ {name:"Yamaha YZ250F",type:"dirt",price:32000,power:2.35,colour:"#168bff",emoji:"🏁"},
+ {name:"Honda CRF450R",type:"dirt",price:38000,power:2.5,colour:"#e82c36",emoji:"🏁"},
+ {name:"Kawasaki KX450",type:"dirt",price:45000,power:2.65,colour:"#35d66b",emoji:"🏁"},
+ {name:"KTM 250 SX-F",type:"dirt",price:52000,power:2.8,colour:"#ff8a00",emoji:"🏁"},
+ {name:"Husqvarna FC 450",type:"dirt",price:60000,power:2.95,colour:"#f4f4f4",emoji:"🏁"},
+ {name:"GasGas MC 450F",type:"dirt",price:68000,power:3.1,colour:"#ff4545",emoji:"🏁"},
+ {name:"Talaria XXX",type:"electric",price:76000,power:3.25,colour:"#eeeeee",emoji:"⚡"},
+ {name:"Talaria MX5",type:"electric",price:85000,power:3.4,colour:"#d9e4e8",emoji:"⚡"},
+ {name:"Ventus One",type:"electric",price:95000,power:3.55,colour:"#e2e2e2",emoji:"⚡"},
+ {name:"Stark VARG EX",type:"electric",price:110000,power:3.75,colour:"#e8e8e8",emoji:"⚡"},
+ {name:"BRZ 72V",type:"electric",price:135000,power:4,colour:"#16d9f5",emoji:"⚡"}
 ];
-function safeJSON(v,f){try{return JSON.parse(v)}catch(e){return JSON.parse(f)}}
-bike=Number.isInteger(bike)&&bike>=0&&bike<bikes.length?bike:0;
-unlocked=Array.isArray(unlocked)?[...new Set([0,...unlocked.filter(n=>Number.isInteger(n)&&n>=0&&n<bikes.length)])]:[0];
-upgrades={engine:0,balance:0,brakes:0,...upgrades};
-function today(){return new Date().toISOString().slice(0,10)}
-function bikeColor(n){return paints[n]||bikes[n].color}
-function resize(){
- const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);
- canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);W=r.width;H=r.height;ground=H*.75;
+
+const maps = {
+ country:"Open country road with rolling hills and trees.",
+ city:"A city road with buildings, streetlights and skyline.",
+ dirt:"A dusty dirt track with rocks, hills and off-road scenery."
+};
+
+const defaults = {
+ coins:0,best:0,longest:0,total:0,earned:0,bike:0,
+ unlocked:[0],paints:{},upgrades:{engine:0,balance:0,brakes:0}
+};
+
+function readNumber(key,fallback=0){
+ const n=Number(localStorage.getItem(key));
+ return Number.isFinite(n)&&n>=0?n:fallback;
 }
-window.addEventListener("resize",resize);resize();
-for(let i=0;i<14;i++)clouds.push({x:Math.random()*1600,y:20+Math.random()*120,s:.5+Math.random()*.8});
+function readJSON(key,fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  return value===null?fallback:value;
+ }catch{return fallback}
+}
+
+let coins=readNumber("wlCoins");
+let best=readNumber("wlBest");
+let longest=readNumber("wlLongest");
+let total=readNumber("wlTotal");
+let earned=readNumber("wlEarned");
+let selectedBike=Math.min(bikes.length-1,readNumber("wlBike"));
+let unlocked=readJSON("wlUnlocked",[0]);
+let paints=readJSON("wlPaints",{});
+let upgrades=readJSON("wlUpgrades",{engine:0,balance:0,brakes:0});
+let selectedMap=localStorage.getItem("wlMap")||"country";
+let bestScore=readNumber("wlBestScore");
+let missionDone=localStorage.getItem("wlMissionDone")||"";
+let weather="sunny",timeOfDay="day",sound=true;
+let filter="all";
+
+if(!Array.isArray(unlocked))unlocked=[0];
+if(!unlocked.includes(0))unlocked.unshift(0);
+if(!paints||typeof paints!=="object")paints={};
+if(!upgrades||typeof upgrades!=="object")upgrades={engine:0,balance:0,brakes:0};
+["engine","balance","brakes"].forEach(k=>upgrades[k]=Math.max(0,Math.min(10,Number(upgrades[k])||0)));
+selectedBike=unlocked.includes(selectedBike)?selectedBike:0;
+
+const input={gas:false,back:false,forward:false,brake:false};
+let speed=0,tilt=0,tiltVelocity=0,distance=0,rideDistance=0;
+let score=0,combo=1,comboTimer=0,paused=false,crashed=false;
+let camera=0,roadOffset=0,frame=0,particles=[],floating=[];
+let lastTime=0,sessionCoins=0,rideXP=0;
+let missionTarget=100,missionClaimed=false;
+let missionRide=0;
+let audioContext=null;
+
 function save(){
- localStorage.wlCoins=coins;localStorage.wlBest=best;localStorage.wlLongest=longest;
- localStorage.wlTotal=total;localStorage.wlEarned=earned;localStorage.wlBike=bike;
- localStorage.wlUnlocked=JSON.stringify(unlocked);localStorage.wlPaints=JSON.stringify(paints);
- localStorage.wlUpgrades=JSON.stringify(upgrades);localStorage.wlMap=map;
- localStorage.wlBestScore=bestScore;
+ localStorage.setItem("wlCoins",coins);
+ localStorage.setItem("wlBest",best);
+ localStorage.setItem("wlLongest",longest);
+ localStorage.setItem("wlTotal",total);
+ localStorage.setItem("wlEarned",earned);
+ localStorage.setItem("wlBike",selectedBike);
+ localStorage.setItem("wlUnlocked",JSON.stringify(unlocked));
+ localStorage.setItem("wlPaints",JSON.stringify(paints));
+ localStorage.setItem("wlUpgrades",JSON.stringify(upgrades));
+ localStorage.setItem("wlMap",selectedMap);
+ localStorage.setItem("wlBestScore",bestScore);
+ localStorage.setItem("wlMissionDone",missionDone);
 }
+function toast(message){
+ const el=$("toast");el.textContent=message;el.classList.add("show");
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.classList.remove("show"),2100);
+}
+function playTone(freq=440,duration=.08){
+ if(!sound)return;
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.frequency.value=freq;osc.type="sine";
+  gain.gain.setValueAtTime(.06,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+duration);
+ }catch{}
+}
+function bike(){return bikes[selectedBike]}
+function bikeColour(){return paints[selectedBike]||bike().colour}
+function upgradeMultiplier(){return bike().power*(1+upgrades.engine*.08)}
+function balanceMultiplier(){return 1+upgrades.balance*.075}
+
 function updateUI(){
- $("distance").textContent=Math.floor(distance)+"m";
- $("coins").textContent=coins.toLocaleString();
- $("best").textContent=best+"m";
- $("speed").textContent=Math.floor(speed*12);
- $("longest").textContent=longest+"m";
+ $("topCoins").textContent=Math.floor(coins).toLocaleString();
+ $("topLevel").textContent=level();
+ $("best").textContent=Math.floor(best)+"m";
+ $("longest").textContent=Math.floor(longest)+"m";
  $("total").textContent=Math.floor(total)+"m";
- $("earned").textContent=earned.toLocaleString();
- $("unlockedCount").textContent=unlocked.length;
- $("bestScore").textContent=bestScore.toLocaleString();
- $("upgradeCount").textContent=upgrades.engine+upgrades.balance+upgrades.brakes;
- updateUpgrades();updateMission();
+ $("earned").textContent=Math.floor(earned).toLocaleString();
+ $("currentBike").textContent=bike().name;
+ $("speed").textContent=Math.round(speed*8);
+ $("angle").textContent=Math.round(tilt*180/Math.PI)+"°";
+ $("distance").textContent=Math.floor(rideDistance)+"m";
+ $("score").textContent=Math.floor(score).toLocaleString();
+ $("combo").textContent="x"+combo;
+ $("pauseBtn").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
+ updateMission();
+ updateRank();
 }
-function renderGarage(){
- const host=$("bikeOptions");host.innerHTML="";
- bikes.forEach((b,i)=>{
-  const owned=unlocked.includes(i),selected=i===bike,btn=document.createElement("button");
-  btn.className="bike-option"+(selected?" selected":"");
-  btn.innerHTML='<span class="bike-name"><span class="bike-swatch" style="background:'+bikeColor(i)+'"></span>'+b.name+'</span><span class="bike-type">'+b.type+'</span><span class="bike-price">'+(owned?(selected?"✓ SELECTED":"UNLOCKED"):b.price.toLocaleString()+" COINS")+'</span>';
-  btn.addEventListener("click",()=>selectBike(i));host.appendChild(btn);
- });
- $("garageInfo").textContent="Current bike: "+bikes[bike].name+" ✓";
- $("bikePaint").value=bikeColor(bike);$("bikeHex").value=bikeColor(bike).toUpperCase();
-}
-function selectBike(n){
- if(!unlocked.includes(n)){
-  const price=bikes[n].price;
-  if(coins<price){$("garageInfo").textContent="You need "+(price-coins).toLocaleString()+" more coins.";return}
-  coins-=price;unlocked.push(n);$("garageInfo").textContent="Unlocked "+bikes[n].name+"!";
- }else $("garageInfo").textContent="Selected: "+bikes[n].name+" ✓";
- bike=n;save();renderGarage();updateUI();draw();
-}
-function applyPaint(){
- const hex=$("bikeHex").value.trim();
- if(!/^#[0-9a-fA-F]{6}$/.test(hex)){$("paintInfo").textContent="Enter a valid colour like #16D9F5.";return}
- paints[bike]=hex;save();renderGarage();$("paintInfo").textContent="Paint applied!";draw();
-}
-function resetPaint(){delete paints[bike];save();renderGarage();$("paintInfo").textContent="Default colour restored.";draw()}
-$("bikePaint").addEventListener("input",e=>$("bikeHex").value=e.target.value.toUpperCase());
-$("bikeHex").addEventListener("input",e=>{if(/^#[0-9a-fA-F]{6}$/.test(e.target.value))$("bikePaint").value=e.target.value});
-function upgradeCost(type){return Math.floor(180*Math.pow(1.85,upgrades[type]))}
-function buyUpgrade(type){
- if(upgrades[type]>=10){$("message").textContent="MAXIMUM UPGRADE REACHED!";return}
- const price=upgradeCost(type);
- if(coins<price){$("message").textContent="You need "+(price-coins)+" more coins!";return}
- coins-=price;upgrades[type]++;save();updateUI();
- $("message").textContent=type.toUpperCase()+" UPGRADED!"; 
-}
-function updateUpgrades(){
- ["engine","balance","brakes"].forEach(type=>{
-  const level=upgrades[type],price=upgradeCost(type);
-  $(type+"Bar").style.width=(level*10)+"%";
-  $(type+"Level").textContent="LEVEL "+level+" / 10";
-  $(type+"Buy").textContent=level>=10?"MAX LEVEL":"UPGRADE · "+price.toLocaleString()+" COINS";
-  $(type+"Buy").disabled=level>=10;
- });
-}
-function setMap(m){
- map=m;localStorage.wlMap=m;
- ["country","city","dirt"].forEach(n=>$("map-"+n).classList.toggle("selected",n===m));
- $("mapInfo").textContent=m==="city"?"Ride through the neon city skyline.":m==="dirt"?"A rugged dirt track with dusty scenery.":"A peaceful country road.";
- draw();
+function level(){return 1+Math.floor(Math.sqrt(rideXP/100));}
+function updateRank(){
+ const xp=rideXP;
+ const ranks=["Rookie Rider","Street Rider","Wheelie Pro","Trick Master","Legend Rider","Wheelie Champion"];
+ const index=Math.min(ranks.length-1,Math.floor(xp/500));
+ const into=xp%500;
+ $("rankName").textContent=ranks[index];
+ $("rankProgressText").textContent=Math.floor(into)+" / 500 XP";
+ $("rankProgress").style.width=(into/5)+"%";
 }
 function updateMission(){
- const done=missionDone===today();
- $("missionTitle").textContent=done?"✅ CHALLENGE COMPLETE":"WHEELIE CHALLENGE";
- $("missionText").textContent="Complete a 100m wheelie in one ride.";
- $("missionBar").style.width=(done?100:Math.min(100,missionProgress))+"%";
- $("missionProgress").textContent=done?"Reward collected!":Math.floor(missionProgress)+" / 100m";
- $("missionReward").textContent=done?"250 COINS CLAIMED":"REWARD: 250 COINS";
+ const today=new Date().toISOString().slice(0,10);
+ missionClaimed=missionDone===today;
+ $("missionProgress").style.width=Math.min(100,missionRide/missionTarget*100)+"%";
+ $("missionStatus").textContent=Math.floor(Math.min(missionRide,missionTarget))+" / "+missionTarget+"m";
+ $("claimMission").disabled=!missionClaimed&&missionRide<missionTarget;
+ $("claimMission").textContent=missionClaimed?"CLAIMED":missionRide>=missionTarget?"CLAIM 250 🪙":"250 🪙 REWARD";
+ $("claimMission").style.opacity=missionClaimed?".5":"1";
 }
-function startGame(){
- running=true;paused=false;gameOver=false;distance=0;speed=0;tilt=0;tiltVelocity=0;
- wheelieDistance=0;combo=0;score=0;missionProgress=0;particles=[];floatingTexts=[];
- gas=back=forward=braking=false;$("message").textContent="FIND YOUR BALANCE!";
- $("pause").textContent="Ⅱ PAUSE";updateMission();
+function renderBikes(){
+ const grid=$("bikeGrid");grid.innerHTML="";
+ bikes.forEach((b,i)=>{
+  if(filter!=="all"&&filter!==b.type)return;
+  const owned=unlocked.includes(i);
+  const card=document.createElement("div");
+  card.className="bike-card"+(selectedBike===i?" selected":"")+(owned?"":" locked");
+  card.innerHTML=`
+   <div class="bike-icon">${b.emoji}</div>
+   <strong>${b.name}</strong>
+   <div class="small">${b.type.toUpperCase()} · Power ${b.power.toFixed(2)}x</div>
+   <div class="small">${owned?"UNLOCKED": "Price: 🪙 "+b.price.toLocaleString()}</div>
+   <button class="${owned?"secondary":"primary"}">${selectedBike===i?"SELECTED":owned?"SELECT":"UNLOCK"}</button>`;
+  card.querySelector("button").addEventListener("click",()=>{
+   if(owned){selectedBike=i;save();renderBikes();updateUI();toast(b.name+" selected");playTone(600);}
+   else if(coins>=b.price){
+    coins-=b.price;unlocked.push(i);selectedBike=i;
+    save();renderBikes();updateUI();toast("Bike unlocked!");playTone(800);
+   }else toast("Not enough coins!");
+  });
+  grid.appendChild(card);
+ });
 }
-function togglePause(){
- if(!running)return;paused=!paused;$("pause").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
- $("message").textContent=paused?"GAME PAUSED":"KEEP YOUR BALANCE!";
+function renderUpgrades(){
+ const grid=$("upgradeGrid");grid.innerHTML="";
+ const items=[
+  {key:"engine",name:"⚡ Engine Power",desc:"Increase acceleration and top speed.",base:350},
+  {key:"balance",name:"🎯 Balance Control",desc:"Make balancing easier in the game.",base:450},
+  {key:"brakes",name:"🛑 Brake Upgrade",desc:"Improve braking power.",base:300}
+ ];
+ items.forEach(item=>{
+  const lv=upgrades[item.key],price=Math.floor(item.base*Math.pow(1.8,lv));
+  const card=document.createElement("div");card.className="shop-item";
+  card.innerHTML=`<h3>${item.name}</h3>
+   <div class="small">${item.desc}</div>
+   <p>Level <strong>${lv}/10</strong></p>
+   <div class="progress"><div style="width:${lv*10}%"></div></div>
+   <button class="primary" ${lv>=10?"disabled":""}>${lv>=10?"MAX LEVEL":"UPGRADE · "+price.toLocaleString()+" 🪙"}</button>`;
+  card.querySelector("button").addEventListener("click",()=>{
+   if(lv>=10)return;
+   if(coins<price){toast("Not enough coins!");return;}
+   coins-=price;upgrades[item.key]++;
+   save();renderUpgrades();updateUI();toast(item.name+" upgraded!");
+  });
+  grid.appendChild(card);
+ });
 }
-function addText(text,x,y,color="#fff"){floatingTexts.push({text,x,y,life:1,color})}
+function setMap(map){
+ selectedMap=map;
+ document.querySelectorAll("[data-map]").forEach(b=>b.classList.toggle("active",b.dataset.map===map));
+ $("mapDescription").textContent=maps[map];
+ save();toast("Map changed!");
+}
+function newRide(){
+ speed=0;tilt=0;tiltVelocity=0;distance=0;rideDistance=0;
+ score=0;combo=1;comboTimer=0;crashed=false;paused=false;
+ sessionCoins=0;missionRide=0;particles=[];floating=[];
+ $("crashOverlay").style.display="none";
+ updateUI();
+}
 function crash(){
- if(!running)return;running=false;gameOver=true;gas=back=forward=braking=false;
- best=Math.max(best,Math.floor(distance));longest=Math.max(longest,Math.floor(wheelieDistance));
- bestScore=Math.max(bestScore,Math.floor(score));save();updateUI();
- $("message").textContent="💥 LOOP OUT! DISTANCE: "+Math.floor(distance)+"m · SCORE: "+Math.floor(score);
- for(let i=0;i<32;i++)particles.push({x:W*.31+Math.random()*100,y:ground-45,vx:(Math.random()-.5)*9,vy:-Math.random()*8,life:1});
+ if(crashed)return;
+ crashed=true;speed=0;input.gas=false;
+ $("crashOverlay").style.display="flex";
+ best=Math.max(best,Math.floor(distance));
+ longest=Math.max(longest,Math.floor(rideDistance));
+ total+=Math.floor(rideDistance);
+ if(score>bestScore)bestScore=Math.floor(score);
+ save();updateUI();playTone(100,.3);
 }
-function wheel(x,y,r){
- ctx.fillStyle="#0005";ctx.beginPath();ctx.ellipse(x+2,y+3,r+2,5,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#10141e";ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle="#d4e1ed";ctx.lineWidth=3;ctx.stroke();
- ctx.strokeStyle="#8497aa";ctx.lineWidth=1.5;
- for(let i=0;i<12;i++){let a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*r*.83,y+Math.sin(a)*r*.83);ctx.stroke()}
- ctx.fillStyle="#cbd5e1";ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();
+function earn(amount,x=canvas.width/2,y=canvas.height/2){
+ amount=Math.max(1,Math.floor(amount));
+ coins+=amount;earned+=amount;sessionCoins+=amount;
+ floating.push({x,y,text:"+"+amount+" 🪙",life:1});
 }
-function drawBike(){
- const b=bikes[bike],color=bikeColor(bike),electric=b.style==="electric",dirt=b.style==="dirt",sport=b.style==="sport";
- const x=W*.31,y=ground-24;
- ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
- ctx.fillStyle="#0004";ctx.beginPath();ctx.ellipse(12,26,100,7,0,0,Math.PI*2);ctx.fill();
- wheel(-43,0,electric||dirt?24:22);wheel(76,0,electric||dirt?24:22);
- ctx.lineCap="round";ctx.lineJoin="round";
- ctx.strokeStyle="#cbd5e1";ctx.lineWidth=5;ctx.beginPath();
- ctx.moveTo(-43,0);ctx.lineTo(-9,-34);ctx.lineTo(35,0);ctx.lineTo(-43,0);
- ctx.moveTo(-9,-34);ctx.lineTo(76,0);ctx.stroke();
- ctx.strokeStyle="#94a3b8";ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(-43,0);ctx.lineTo(-28,-37);ctx.moveTo(76,0);ctx.lineTo(63,-36);ctx.stroke();
- ctx.fillStyle=color;
- ctx.beginPath();
- if(electric){ctx.moveTo(-31,-57);ctx.lineTo(-18,-75);ctx.lineTo(13,-74);ctx.lineTo(29,-49);ctx.lineTo(4,-40);ctx.lineTo(-23,-44)}
- else if(dirt){ctx.moveTo(-22,-59);ctx.lineTo(-7,-78);ctx.lineTo(21,-70);ctx.lineTo(35,-42);ctx.lineTo(5,-40)}
- else if(sport){ctx.moveTo(-23,-50);ctx.quadraticCurveTo(-5,-82,28,-69);ctx.lineTo(59,-43);ctx.lineTo(48,-27);ctx.lineTo(9,-32);ctx.lineTo(-23,-39)}
- else{ctx.moveTo(-10,-61);ctx.quadraticCurveTo(12,-77,38,-57);ctx.lineTo(39,-38);ctx.lineTo(-5,-39)}
- ctx.closePath();ctx.fill();
- ctx.strokeStyle=color;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-12,-43);ctx.lineTo(14,-58);ctx.lineTo(35,-37);ctx.stroke();
- rounded(-30,-52,45,9,4,"#111827");
- ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(48,-59);ctx.lineTo(81,-46);ctx.lineTo(72,-25);ctx.lineTo(49,-35);ctx.closePath();ctx.fill();
- ctx.strokeStyle="#111827";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(63,-29);ctx.lineTo(87,-39);ctx.stroke();
- ctx.strokeStyle="#d1d5db";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(82,-40);ctx.lineTo(91,-40);ctx.stroke();
- ctx.strokeStyle="#111827";ctx.lineWidth=11;ctx.beginPath();ctx.moveTo(-11,-48);ctx.lineTo(-25,-24);ctx.lineTo(-4,-17);ctx.stroke();
- ctx.fillStyle="#111827";ctx.beginPath();ctx.moveTo(-14,-48);ctx.lineTo(-4,-82);ctx.lineTo(28,-74);ctx.lineTo(31,-42);ctx.lineTo(1,-37);ctx.closePath();ctx.fill();
- ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-5,-68);ctx.lineTo(24,-62);ctx.stroke();
- ctx.strokeStyle="#101827";ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(12,-70);ctx.lineTo(66,-36);ctx.stroke();
- ctx.fillStyle="#080d18";ctx.beginPath();ctx.arc(68,-35,6,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(2,-96,16,0,Math.PI*2);ctx.fill();
- ctx.fillStyle="#172033";ctx.beginPath();ctx.roundRect(8,-104,14,9,3);ctx.fill();
- ctx.fillStyle="#e0f2fe";ctx.beginPath();ctx.arc(77,-24,5,0,Math.PI*2);ctx.fill();
- // Suspension bounce
- const bounce=Math.sin(worldTime*.018)*2;
- ctx.strokeStyle="#e2e8f0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(58,-12+bounce);ctx.lineTo(65,-28);ctx.stroke();
- ctx.restore();
-}
-function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function drawCloud(x,y,s){
- ctx.fillStyle="#ffffffd9";ctx.beginPath();ctx.arc(x,y,19*s,0,Math.PI*2);ctx.arc(x+23*s,y-9*s,25*s,0,Math.PI*2);ctx.arc(x+49*s,y,19*s,0,Math.PI*2);ctx.arc(x+27*s,y+8*s,22*s,0,Math.PI*2);ctx.fill();
-}
-function drawBackground(){
- let sky=ctx.createLinearGradient(0,0,0,H);
- if(map==="city"){sky.addColorStop(0,"#111b45");sky.addColorStop(1,"#e28a9c")}
- else if(map==="dirt"){sky.addColorStop(0,"#70b6df");sky.addColorStop(1,"#e6c18a")}
- else{sky.addColorStop(0,"#1687c9");sky.addColorStop(.55,"#75c8ed");sky.addColorStop(1,"#d7f0f5")}
- ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- if(map!=="city"){
-  ctx.fillStyle="#ffe9a4";ctx.beginPath();ctx.arc(W*.81,65,27,0,Math.PI*2);ctx.fill();
-  clouds.forEach(c=>{let x=((c.x-roadOffset*.1)%(W+180)+W+180)%(W+180)-80;drawCloud(x,c.y,c.s)});
+function addScore(amount){
+ score+=amount*combo;
+ rideXP+=Math.floor(amount/10);
+ comboTimer=2.4;
+ combo=Math.min(10,1+Math.floor(score/250));
+ if(Math.floor(score/100)>Math.floor((score-amount*combo)/100)){
+  earn(3+combo,canvas.width*.55,canvas.height*.35);
  }
- if(map==="city"){
-  for(let i=0;i<15;i++){
-   let bw=35+(i%4)*15,bh=75+(i*37%125);
-   let x=((i*95-roadOffset*.22)%(W+120)+W+120)%(W+120)-50;
-   ctx.fillStyle=i%2?"#263653":"#1b2945";ctx.fillRect(x,ground-bh,bw,bh);
-   ctx.fillStyle="#f9d976";
-   for(let yy=ground-bh+12;yy<ground-10;yy+=19)for(let xx=x+8;xx<x+bw-5;xx+=15)ctx.fillRect(xx,yy,5,8);
-  }
- }else{
-  ctx.fillStyle=map==="dirt"?"#a98b5b":"#7cae9f";
-  ctx.beginPath();ctx.moveTo(0,ground);
-  for(let x=0;x<=W;x+=6)ctx.lineTo(x,ground-100-Math.sin((x+roadOffset*.045)*.008)*35);
-  ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
-  ctx.fillStyle=map==="dirt"?"#98754d":"#568d82";
-  ctx.beginPath();ctx.moveTo(0,ground);
-  for(let x=0;x<=W;x+=6)ctx.lineTo(x,ground-55-Math.sin((x+roadOffset*.08)*.012)*25);
-  ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
- }
- ctx.fillStyle=map==="dirt"?"#a88b55":map==="city"?"#33445b":"#3b9b5a";
- ctx.fillRect(0,ground-4,W,H-ground+4);
- // Moving roadside scenery
- for(let i=0;i<13;i++){
-  let x=((i*115-roadOffset*.28)%(W+140)+W+140)%(W+140)-60;
-  if(map==="country"){
-   ctx.fillStyle="#76523a";ctx.fillRect(x-4,ground-65,8,65);
-   ctx.fillStyle="#176447";ctx.beginPath();ctx.arc(x,ground-75,23,0,Math.PI*2);ctx.fill();
-  }else if(map==="dirt"){
-   ctx.fillStyle="#756047";ctx.beginPath();ctx.ellipse(x,ground-9,22,8,0,0,Math.PI*2);ctx.fill();
-  }else{
-   ctx.fillStyle="#e0e8ef";ctx.fillRect(x,ground-48,4,48);
-   ctx.fillStyle="#facc15";ctx.fillRect(x-8,ground-48,20,5);
-  }
- }
- const road=ctx.createLinearGradient(0,ground,0,H);
- road.addColorStop(0,map==="dirt"?"#98764d":"#3e4b5d");road.addColorStop(1,map==="dirt"?"#725437":"#202a3b");
- ctx.fillStyle=road;ctx.fillRect(0,ground,W,H-ground);
- ctx.fillStyle=map==="dirt"?"#d4b47a":"#e9f4fa";ctx.fillRect(0,ground,W,5);ctx.fillRect(0,H-8,W,8);
- ctx.fillStyle=map==="dirt"?"#e9d2a4":"#facc15";
- const spacing=100,offset=(roadOffset*2)%spacing;
- for(let x=-spacing;x<W+spacing;x+=spacing)ctx.fillRect(x-offset,ground+(H-ground)*.48,49,5);
-}
-function drawHUD(){
- const angle=Math.max(0,Math.min(1,-tilt/(Math.PI/2)));
- rounded(12,12,105,53,9,"#071526bb");
- ctx.fillStyle="#9bbbd2";ctx.font="bold 9px Arial";ctx.fillText("SPEED",22,29);
- ctx.fillStyle="#16d9f5";ctx.font="bold 21px Arial";ctx.fillText(Math.floor(speed*12),22,53);
- rounded(W-154,12,142,62,9,"#071526bb");
- ctx.fillStyle="#fff";ctx.font="bold 10px Arial";ctx.fillText("WHEELIE ANGLE",W-144,27);
- rounded(W-144,34,122,10,6,"#334b60");
- const grad=ctx.createLinearGradient(W-144,0,W-22,0);grad.addColorStop(0,"#16d9f5");grad.addColorStop(.7,"#22c55e");grad.addColorStop(1,"#f97316");
- rounded(W-144,34,122*angle,10,6,grad);
- ctx.fillStyle="#d9f8ff";ctx.font="bold 12px Arial";ctx.fillText(Math.round(angle*90)+"°",W-144,62);
- rounded(W/2-63,12,126,35,9,"#071526bb");
- ctx.fillStyle="#facc15";ctx.textAlign="center";ctx.font="bold 13px Arial";ctx.fillText("SCORE "+Math.floor(score),W/2,34);ctx.textAlign="left";
-}
-function draw(){
- ctx.clearRect(0,0,W,H);drawBackground();drawBike();drawHUD();
- particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color||"#fbbf24";ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
- floatingTexts.forEach(t=>{ctx.globalAlpha=t.life;ctx.fillStyle=t.color;ctx.font="bold 16px Arial";ctx.textAlign="center";ctx.fillText(t.text,t.x,t.y);ctx.textAlign="left";ctx.globalAlpha=1});
- if(!running){
-  ctx.fillStyle="#040c194d";ctx.fillRect(0,0,W,H);ctx.textAlign="center";ctx.fillStyle="white";ctx.shadowColor="#0009";ctx.shadowBlur=10;
-  ctx.font="bold 27px Arial";ctx.fillText(gameOver?"TRY AGAIN!":"WHEELIE LIFE",W/2,H*.25);
-  ctx.font="14px Arial";ctx.fillText(gameOver?"Press START to ride again":"Press START to begin",W/2,H*.25+27);ctx.shadowBlur=0;ctx.textAlign="left";
- }
- if(paused&&running){ctx.fillStyle="#06101c99";ctx.fillRect(0,0,W,H);ctx.textAlign="center";ctx.fillStyle="white";ctx.font="bold 30px Arial";ctx.fillText("PAUSED",W/2,H/2);ctx.textAlign="left"}
 }
 function update(dt){
- if(!running||paused)return;
- const s=dt/16.67;worldTime+=dt;
- const engine=1+upgrades.engine*.055;
- if(braking)speed-=.18*(1+upgrades.brakes*.08)*s;
- else if(gas)speed+=.075*bikes[bike].boost*engine*s;
- else speed-=.025*s;
- speed=Math.max(0,Math.min(18, speed));
- // Player input is the only force that raises the front wheel.
- const balanceHelp=1+upgrades.balance*.075;
- if(back)tiltVelocity-=.00165*balanceHelp*s;
- if(forward)tiltVelocity+=.00235*balanceHelp*s;
- // Gentle return to neutral. This never lifts the bike.
+ if(paused||crashed)return;
+ const s=Math.min(dt*60,2);
+ frame+=s;
+ const power=upgradeMultiplier();
+ const maxSpeed=(11+upgrades.engine*.5)*Math.sqrt(power);
+ if(input.gas)speed+=.035*power*s;
+ else speed-=.009*s;
+ if(input.brake)speed-=.065*(1+upgrades.brakes*.12)*s;
+ speed=Math.max(0,Math.min(maxSpeed,speed));
+ const balance=balanceMultiplier();
+
+ if(input.back)tiltVelocity-=.00165*balance*s;
+ if(input.forward)tiltVelocity+=.00235*balance*s;
+
+ // Gentle return to neutral. The bike never lifts by itself.
  tiltVelocity+=(-tilt)*.0005*s;
  tiltVelocity*=Math.pow(.91,s);
  tilt+=tiltVelocity*s;
+
  if(tilt>.12){tilt=.12;tiltVelocity=0}
- const moved=speed*.035*s;
- distance+=moved;total+=moved;roadOffset+=speed*1.8*s;
- const angle=-tilt*180/Math.PI;
- const sweetSpot=angle>=22&&angle<=58;
- if(speed>3&&sweetSpot){
-  wheelieDistance+=moved;combo+=s;
-  score+=moved*(1+Math.floor(combo/100));
-  missionProgress+=moved;
-  if(Math.floor(wheelieDistance/35)>Math.floor((wheelieDistance-moved)/35)){
-   const reward=2+Math.floor(combo/100);
-   coins+=reward;earned+=reward;addText("+"+reward+" COINS",W*.35,ground-100,"#facc15");
-  }
-  if(Math.floor(combo/100)>Math.floor((combo-s)/100))addText("COMBO x"+(1+Math.floor(combo/100)),W*.48,ground-125,"#16d9f5");
-  $("message").textContent="🔥 WHEELIE! "+Math.floor(angle)+"° · COMBO x"+(1+Math.floor(combo/100));
+ if(tilt<-.12){tilt=-.12;tiltVelocity=0}
+
+ const wheelieAngle=Math.max(0,tilt*180/Math.PI);
+ if(wheelieAngle>4&&speed>1.5){
+  const metres=speed*.018*s;
+  distance+=metres;rideDistance+=metres;total+=metres;
+  missionRide+=metres;
+  addScore(Math.max(1,wheelieAngle*.04*speed*s));
+  if(Math.random()<.018*s)earn(1+Math.floor(combo/3),canvas.width*.7,canvas.height*.35);
  }else{
-  combo=Math.max(0,combo-s*2);
-  if(speed>3&&angle>58)$("message").textContent="⚠️ TOO HIGH! LEAN FORWARD!";
-  else if(speed>3&&angle<22)$("message").textContent="LEAN BACK TO START A WHEELIE!";
+  comboTimer-=dt;
+  if(comboTimer<=0)combo=1;
  }
- if(missionProgress>=100&&missionDone!==today()){
-  missionDone=today();localStorage.wlMissionDone=missionDone;coins+=250;earned+=250;
-  addText("DAILY CHALLENGE +250!",W/2,ground-150,"#facc15");
-  $("message").textContent="🏆 DAILY CHALLENGE COMPLETE! +250 COINS";
+ if(tilt>=Math.PI/2||wheelieAngle>=90){crash();return}
+ if(tilt<-.08&&speed>2){tilt=-.08;tiltVelocity=0}
+ if(speed<.2&&tilt>.015){
+  tilt*=Math.pow(.985,s);
+  tiltVelocity*=.95;
  }
- if(tilt<=-Math.PI/2)crash();
- particles.forEach(p=>{p.x+=p.vx*s;p.y+=p.vy*s;p.vy+=.2*s;p.life-=.025*s});
+ camera+=speed*s*.5;
+ roadOffset+=speed*s*5;
+ if(Math.random()<.12*s&&speed>1){
+  particles.push({x:canvas.width*.32,y:canvas.height*.76,vx:-Math.random()*2,vy:-Math.random()*2,life:1});
+ }
+ particles.forEach(p=>{p.x+=p.vx*s;p.y+=p.vy*s;p.life-=dt});
  particles=particles.filter(p=>p.life>0);
- floatingTexts.forEach(t=>{t.y-=.7*s;t.life-=.018*s});
- floatingTexts=floatingTexts.filter(t=>t.life>0);
- updateUI();save();
+ floating.forEach(p=>{p.y-=35*dt;p.life-=dt});
+ floating=floating.filter(p=>p.life>0);
+ best=Math.max(best,distance);
+ longest=Math.max(longest,rideDistance);
+ if(Math.floor(rideDistance)%25===0&&rideDistance>0)missionRide=Math.max(missionRide,rideDistance);
+ updateUI();
+}
+function sky(){
+ let top="#79c8ed",bottom="#d4f0fb";
+ if(timeOfDay==="sunset"){top="#e88d78";bottom="#f6d6a1"}
+ if(timeOfDay==="night"){top="#07152e";bottom="#203b59"}
+ if(weather==="cloudy"){top="#748fa3";bottom="#c1d0d8"}
+ if(weather==="rain"){top="#536b80";bottom="#a1b4c1"}
+ const g=ctx.createLinearGradient(0,0,0,canvas.height*.75);
+ g.addColorStop(0,top);g.addColorStop(1,bottom);
+ ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
+ if(timeOfDay==="night"){
+  ctx.fillStyle="#fff";
+  for(let i=0;i<45;i++){
+   const x=(i*137)%canvas.width,y=(i*67)%180;
+   ctx.fillRect(x,y,2,2);
+  }
+ }
+ ctx.fillStyle=timeOfDay==="night"?"#f1f2ce":"#fff0b0";
+ ctx.beginPath();ctx.arc(790,85,35,0,Math.PI*2);ctx.fill();
+}
+function cloud(x,y,scale=1){
+ ctx.fillStyle=weather==="rain"?"#657989":"#ffffffb8";
+ ctx.beginPath();
+ ctx.arc(x,y,20*scale,0,Math.PI*2);
+ ctx.arc(x+22*scale,y-10*scale,25*scale,0,Math.PI*2);
+ ctx.arc(x+48*scale,y,19*scale,0,Math.PI*2);
+ ctx.fill();
+}
+function drawScenery(){
+ sky();
+ for(let i=0;i<5;i++)cloud((i*230-camera*.15)%1100-60,65+(i%2)*55,.8+(i%3)*.2);
+ if(selectedMap==="city"){
+  for(let i=0;i<18;i++){
+   const x=((i*100-camera*.35)%1900+1900)%1900-100;
+   const h=80+(i*37)%140;
+   ctx.fillStyle=i%2?"#52677c":"#3b526c";
+   ctx.fillRect(x,245-h,70,h);
+   ctx.fillStyle="#f8d77a";
+   for(let wy=260-h;wy<240;wy+=22)for(let wx=x+12;wx<x+62;wx+=23){
+    ctx.fillRect(wx,wy,8,10);
+   }
+  }
+ }else{
+  ctx.fillStyle=selectedMap==="dirt"?"#9c9b69":"#4b9b70";
+  ctx.beginPath();ctx.moveTo(0,285);
+  for(let x=0;x<=canvas.width;x+=20){
+   ctx.lineTo(x,260+Math.sin((x+camera*.1)*.008)*22);
+  }
+  ctx.lineTo(canvas.width,340);ctx.lineTo(0,340);ctx.fill();
+  for(let i=0;i<18;i++){
+   const x=((i*100-camera*.45)%1800+1800)%1800-50;
+   if(selectedMap==="dirt"){
+    ctx.fillStyle="#65765c";ctx.beginPath();ctx.ellipse(x,280,24,9,0,0,Math.PI*2);ctx.fill();
+   }else{
+    ctx.fillStyle="#315f45";ctx.fillRect(x-5,210,10,75);
+    ctx.beginPath();ctx.moveTo(x-32,235);ctx.lineTo(x,160);ctx.lineTo(x+32,235);ctx.fill();
+    ctx.beginPath();ctx.moveTo(x-27,255);ctx.lineTo(x,180);ctx.lineTo(x+27,255);ctx.fill();
+   }
+  }
+ }
+ const ground=selectedMap==="dirt"?"#9b875c":"#53636b";
+ ctx.fillStyle=ground;ctx.fillRect(0,300,canvas.width,140);
+ ctx.fillStyle="#303a42";ctx.fillRect(0,330,canvas.width,110);
+ if(selectedMap==="dirt"){
+  ctx.fillStyle="#b5a17a";
+  for(let i=0;i<30;i++){
+   const x=((i*73-roadOffset*1.5)%1000+1000)%1000;
+   ctx.fillRect(x,350+(i%4)*17,8,3);
+  }
+ }else{
+  ctx.fillStyle="#e6e5d2";
+  for(let i=0;i<18;i++){
+   const x=((i*100-roadOffset*2)%1100+1100)%1100;
+   ctx.fillRect(x,382,48,5);
+  }
+ }
+ if(weather==="rain"){
+  ctx.strokeStyle="#d8edff88";ctx.lineWidth=2;
+  for(let i=0;i<70;i++){
+   const x=(i*41+frame*12)%canvas.width,y=(i*67+frame*22)%canvas.height;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8,y+18);ctx.stroke();
+  }
+ }
+}
+function drawWheel(x,y,r){
+ ctx.fillStyle="#101820";
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle="#b8c6d2";ctx.lineWidth=3;
+ ctx.beginPath();ctx.arc(x,y,r-5,0,Math.PI*2);ctx.stroke();
+ ctx.strokeStyle="#667b8e";ctx.lineWidth=1;
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4+frame*.025;
+  ctx.beginPath();ctx.moveTo(x,y);
+  ctx.lineTo(x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5));ctx.stroke();
+ }
+ ctx.fillStyle="#d4e2ed";ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+}
+function drawBike(){
+ const x=canvas.width*.31,y=325;
+ const wheelie=tilt;
+ const colour=bikeColour();
+ const isDirt=bike().type==="dirt";
+ const isElectric=bike().type==="electric";
+
+ // Ground shadow is drawn before the bike rotates.
+ ctx.save();
+ ctx.fillStyle="#0005";
+ ctx.beginPath();ctx.ellipse(x+12,338,95,8,0,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.rotate(wheelie);
+
+ const rearX=-52,frontX=53,wheelY=0;
+ const radius=isDirt?22:19;
+ // Suspension and frame
+ ctx.strokeStyle="#c4d6e4";ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(rearX,wheelY);ctx.lineTo(-12,-22);
+ ctx.lineTo(30,-20);ctx.lineTo(frontX,wheelY);ctx.stroke();
+ ctx.strokeStyle=colour;ctx.lineWidth=8;
+ ctx.beginPath();ctx.moveTo(-30,-25);ctx.lineTo(15,-30);ctx.lineTo(35,-20);ctx.stroke();
+ ctx.strokeStyle="#e1edf5";ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(29,-20);ctx.lineTo(frontX,-radius+2);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(-12,-22);ctx.lineTo(rearX,-radius+3);ctx.stroke();
+
+ // Bodywork
+ ctx.fillStyle=colour;
+ ctx.beginPath();ctx.moveTo(-27,-33);ctx.lineTo(-6,-48);
+ ctx.lineTo(25,-43);ctx.lineTo(39,-25);
+ ctx.lineTo(3,-19);ctx.lineTo(-27,-23);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#101b2a";
+ ctx.beginPath();ctx.moveTo(-10,-47);ctx.lineTo(12,-53);
+ ctx.lineTo(27,-43);ctx.lineTo(4,-40);ctx.fill();
+
+ // Seat / tank
+ ctx.fillStyle="#111a25";ctx.fillRect(-35,-45,30,7);
+ ctx.fillStyle="#dbeaf3";ctx.fillRect(17,-55,14,4);
+
+ // Rider
+ ctx.strokeStyle="#111c2a";ctx.lineWidth=9;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(-7,-49);ctx.lineTo(1,-68);ctx.lineTo(24,-62);ctx.stroke();
+ ctx.strokeStyle="#e2eaf1";ctx.lineWidth=7;
+ ctx.beginPath();ctx.moveTo(1,-68);ctx.lineTo(18,-77);ctx.stroke();
+ ctx.fillStyle="#17283c";ctx.beginPath();ctx.arc(24,-81,10,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=colour;ctx.beginPath();ctx.arc(24,-82,8,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle="#111c2a";ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(-6,-48);ctx.lineTo(-25,-23);ctx.lineTo(-38,-18);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(3,-49);ctx.lineTo(26,-24);ctx.lineTo(37,-19);ctx.stroke();
+
+ if(isElectric){
+  ctx.fillStyle="#d9e8ee";ctx.fillRect(-16,-36,27,12);
+  ctx.fillStyle="#25394a";ctx.fillRect(-12,-33,18,6);
+ }
+ if(isDirt){
+  ctx.fillStyle="#fff";ctx.fillRect(-34,-35,12,5);
+ }
+ drawWheel(rearX,wheelY,radius);
+ drawWheel(frontX,wheelY,radius);
+ ctx.restore();
+
+ // Dust particles
+ particles.forEach(p=>{
+  ctx.globalAlpha=p.life;
+  ctx.fillStyle="#e8d7ae";
+  ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=1;
+ });
+ floating.forEach(p=>{
+  ctx.globalAlpha=p.life;
+  ctx.fillStyle="#ffe58b";ctx.font="bold 17px Arial";
+  ctx.fillText(p.text,p.x,p.y);ctx.globalAlpha=1;
+ });
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ drawScenery();
+ drawBike();
+ ctx.fillStyle="#ffffffcc";ctx.font="bold 14px Arial";
+ ctx.fillText(bike().name,18,28);
+ if(paused&&!crashed){
+  ctx.fillStyle="#07101dcc";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";ctx.font="bold 36px Arial";
+  ctx.textAlign="center";ctx.fillText("PAUSED",canvas.width/2,canvas.height/2);
+  ctx.textAlign="left";
+ }
 }
 function loop(time){
- const dt=Math.min(time-lastTime||16,35);lastTime=time;update(dt);draw();requestAnimationFrame(loop);
+ const dt=Math.min((time-lastTime)/1000||0,.04);
+ lastTime=time;
+ update(dt);
+ draw();
+ requestAnimationFrame(loop);
 }
-function hold(id,type){
- const el=$(id),down=e=>{e.preventDefault();if(type==="gas")gas=true;if(type==="back")back=true;if(type==="forward")forward=true;if(type==="brake")braking=true};
- const up=()=>{if(type==="gas")gas=false;if(type==="back")back=false;if(type==="forward")forward=false;if(type==="brake")braking=false};
- el.addEventListener("pointerdown",down);el.addEventListener("pointerup",up);
- el.addEventListener("pointercancel",up);el.addEventListener("lostpointercapture",up);
- el.addEventListener("contextmenu",e=>e.preventDefault());
+requestAnimationFrame(loop);
+
+function control(name,on){
+ input[name]=on;
+ document.querySelectorAll(`[data-control="${name}"]`).forEach(b=>b.classList.toggle("active",on));
 }
-hold("gas","gas");hold("lean","back");hold("balance","forward");hold("brake","brake");
+document.querySelectorAll("[data-control]").forEach(button=>{
+ const name=button.dataset.control;
+ button.addEventListener("pointerdown",e=>{
+  e.preventDefault();button.setPointerCapture?.(e.pointerId);control(name,true);
+ });
+ ["pointerup","pointercancel","lostpointercapture"].forEach(event=>
+  button.addEventListener(event,()=>control(name,false))
+ );
+});
 window.addEventListener("keydown",e=>{
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
  const k=e.key.toLowerCase();
- if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
- if(k==="w"||k==="arrowup")gas=true;if(k==="s"||k==="arrowdown")braking=true;
- if(k==="a"||k==="arrowleft")back=true;if(k==="d"||k==="arrowright")forward=true;
+ if(k==="w"||k==="arrowup")control("gas",true);
+ if(k==="s"||k==="arrowdown")control("brake",true);
+ if(k==="a"||k==="arrowleft")control("back",true);
+ if(k==="d"||k==="arrowright")control("forward",true);
  if(k==="p"&&!e.repeat)togglePause();
 });
 window.addEventListener("keyup",e=>{
  const k=e.key.toLowerCase();
- if(k==="w"||k==="arrowup")gas=false;if(k==="s"||k==="arrowdown")braking=false;
- if(k==="a"||k==="arrowleft")back=false;if(k==="d"||k==="arrowright")forward=false;
+ if(k==="w"||k==="arrowup")control("gas",false);
+ if(k==="s"||k==="arrowdown")control("brake",false);
+ if(k==="a"||k==="arrowleft")control("back",false);
+ if(k==="d"||k==="arrowright")control("forward",false);
 });
-window.addEventListener("blur",()=>{gas=back=forward=braking=false});
-setMap(map);renderGarage();updateUI();draw();requestAnimationFrame(loop);
+function togglePause(){
+ if(crashed)return;
+ paused=!paused;
+ updateUI();
+}
+$("pauseBtn").addEventListener("click",togglePause);
+$("resetBtn").addEventListener("click",()=>{newRide();toast("Ride restarted");});
+$("recoverBtn").addEventListener("click",()=>{newRide();playTone(500);});
+$("saveBtn").addEventListener("click",()=>{save();toast("Game saved!");});
+$("soundBtn").addEventListener("click",()=>{
+ sound=!sound;$("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";
+});
+$("claimMission").addEventListener("click",()=>{
+ const today=new Date().toISOString().slice(0,10);
+ if(missionDone===today){toast("Already claimed today!");return}
+ if(missionRide<missionTarget){toast("Complete the challenge first!");return}
+ coins+=250;earned+=250;missionDone=today;save();updateUI();toast("Daily reward claimed! +250 coins");
+});
+$("applyPaint").addEventListener("click",()=>{
+ paints[selectedBike]=$("paintPicker").value;save();toast("Paint applied!");
+});
+$("defaultPaint").addEventListener("click",()=>{
+ delete paints[selectedBike];$("paintPicker").value=bike().colour;save();toast("Default paint restored");
+});
+$("paintPicker").addEventListener("input",()=>{});
+$("mapTabs").addEventListener("click",e=>{
+ const button=e.target.closest("[data-map]");if(button)setMap(button.dataset.map);
+});
+document.querySelectorAll("[data-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  filter=button.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));
+  renderBikes();
+ });
+});
+$("weatherSelect").addEventListener("change",e=>weather=e.target.value);
+$("timeSelect").addEventListener("change",e=>timeOfDay=e.target.value);
+
+setMap(selectedMap in maps?selectedMap:"country");
+$("weatherSelect").value=weather;
+$("timeSelect").value=timeOfDay;
+$("paintPicker").value=bikeColour();
+renderBikes();
+renderUpgrades();
+updateUI();
+setInterval(save,5000);
+window.addEventListener("beforeunload",save);
+})();
 </script>
 </body>
 </html>
