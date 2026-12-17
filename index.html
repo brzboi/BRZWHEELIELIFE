@@ -8,53 +8,49 @@
 <title>Brz's Wheelie Life</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#eef8ff;font-family:Arial,sans-serif;overflow:hidden}
-button{border:1px solid #29435d;background:#14253a;color:#fff;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer}
+body{margin:0;background:#080d18;color:#effaff;font-family:Arial,sans-serif;overflow:hidden}
+button{background:#142a40;color:white;border:1px solid #31536e;border-radius:11px;padding:11px 15px;font-weight:bold;cursor:pointer}
 button:active{transform:scale(.96)}
 #game{position:fixed;inset:0}
 canvas{display:block}
-#top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px}
-.panel{background:#091727dd;border:1px solid #24415c;border-radius:13px;padding:11px 14px;backdrop-filter:blur(8px);box-shadow:0 5px 22px #0006}
-#brand{font-size:17px;font-weight:1000;letter-spacing:1px;color:#21ddf5}
-#stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.stat{min-width:75px;text-align:center}
-.stat small{display:block;color:#8da9bd;font-size:10px}
+#top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.panel{background:#081827e8;border:1px solid #29475e;border-radius:13px;padding:10px 13px;backdrop-filter:blur(8px)}
+#brand{font-size:17px;font-weight:1000;color:#20dff5;letter-spacing:1px}
+#stats{display:flex;gap:7px}
+.stat{text-align:center;min-width:68px}
+.stat small{display:block;color:#91adbf;font-size:10px}
 .stat b{font-size:19px}
-#leftButtons{position:fixed;top:100px;left:12px;display:grid;gap:8px}
-#rightInfo{position:fixed;right:12px;top:100px;text-align:right;pointer-events:none}
-#balanceBox{width:180px;height:12px;background:#20384c;border-radius:20px;overflow:hidden;margin-top:8px;border:1px solid #426078}
-#balanceFill{height:100%;width:50%;background:linear-gradient(90deg,#ff5252,#f5d34b,#20e4b3);transition:width .08s}
-#controls{position:fixed;bottom:15px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 16px;pointer-events:none}
-.controlGroup{display:flex;gap:9px;pointer-events:auto}
-.control{width:72px;height:68px;border-radius:17px;background:#10263bdd;border:1px solid #3d6884;font-size:20px;touch-action:none;user-select:none}
-.control small{display:block;font-size:9px;color:#9fc3d7;margin-top:3px}
-#gas{background:#087f77dd;border-color:#23e6c5}
-#brake{background:#922d3bdd;border-color:#f36a79}
-#leanBack{background:#173b63dd}
-#leanForward{background:#173b63dd}
-#message{position:fixed;top:48%;left:50%;transform:translate(-50%,-50%);font-size:25px;font-weight:1000;text-align:center;text-shadow:0 3px 12px #000;pointer-events:none}
-#garage{position:fixed;inset:0;background:#07111fee;backdrop-filter:blur(12px);z-index:5;display:none;overflow:auto;padding:22px}
+#leftButtons{position:fixed;top:95px;left:12px;display:grid;gap:8px}
+#rightInfo{position:fixed;top:95px;right:12px;text-align:right}
+#balanceBox{height:11px;width:175px;background:#263c4e;border-radius:20px;overflow:hidden;margin-top:7px}
+#balanceFill{height:100%;width:50%;background:linear-gradient(90deg,#ff5555,#f4d34b,#19e0ad)}
+#message{position:fixed;top:47%;left:50%;transform:translate(-50%,-50%);font-size:25px;font-weight:1000;text-shadow:0 3px 10px #000;pointer-events:none;text-align:center}
+#controls{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none}
+.group{display:flex;gap:8px;pointer-events:auto}
+.control{width:70px;height:66px;font-size:20px;touch-action:none;user-select:none;background:#112b43dd}
+.control small{display:block;font-size:9px;color:#a7c8d8;margin-top:3px}
+#gas{background:#087c70dd;border-color:#20e6c6}
+#brake{background:#8c2939dd;border-color:#f16b7d}
+#garage{display:none;position:fixed;inset:0;z-index:5;background:#071321f5;overflow:auto;padding:20px}
 #garage.show{display:block}
-#garageHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1000px;margin:auto auto 18px}
-#garageHeader h1{color:#22def5;margin:0;font-size:24px}
-#bikeGrid{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.bikeCard{background:#102033;border:1px solid #29445e;border-radius:14px;padding:14px}
-.bikeCard.selected{border:2px solid #22dff4}
+#garageHeader{max-width:1000px;margin:auto auto 18px;display:flex;justify-content:space-between;align-items:center}
+#garageHeader h1{margin:0;color:#20dff5}
+#bikeGrid{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.bikeCard{background:#102338;border:1px solid #31516a;border-radius:13px;padding:13px}
+.bikeCard.selected{border:2px solid #20dff5}
 .bikeCard h3{margin:0 0 8px}
-.bikeCard p{color:#9db4c7;font-size:12px}
-.bikeCard button{width:100%;margin-top:7px}
+.bikeCard p{font-size:12px;color:#a4bdcc}
+.bikeCard button{width:100%}
 #garageBottom{max-width:1000px;margin:18px auto;display:flex;gap:9px;flex-wrap:wrap}
-#toast{position:fixed;bottom:105px;left:50%;transform:translateX(-50%);background:#0b2537;border:1px solid #22dff4;border-radius:12px;padding:10px 18px;display:none;z-index:8}
+#toast{display:none;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#0b2638;border:1px solid #20dff5;border-radius:12px;padding:11px 17px;z-index:9}
 @media(max-width:600px){
- #brand{font-size:13px}.panel{padding:8px}.stat{min-width:57px}.stat b{font-size:15px}
- .control{width:62px;height:62px}.controlGroup{gap:6px}
- #leftButtons{top:85px}#rightInfo{top:85px}
+ #brand{font-size:12px}.panel{padding:8px}.stat{min-width:52px}.stat b{font-size:15px}
+ .control{width:60px;height:61px}.group{gap:5px}
 }
 </style>
 </head>
 <body>
 <div id="game"></div>
-
 <div id="top">
  <div class="panel"><div id="brand">🏁 BRZ'S WHEELIE LIFE</div><small>3D BIKE LIFE</small></div>
  <div id="stats">
@@ -63,13 +59,11 @@ canvas{display:block}
   <div class="panel stat"><small>SCORE</small><b id="score">0</b></div>
  </div>
 </div>
-
 <div id="leftButtons">
  <button onclick="openGarage()">🏍️ GARAGE</button>
  <button onclick="changeCamera()">📷 CAMERA</button>
  <button onclick="togglePause()" id="pauseBtn">Ⅱ PAUSE</button>
 </div>
-
 <div id="rightInfo">
  <div class="panel">
   <b id="angle">0°</b><small>WHEELIE ANGLE</small>
@@ -77,22 +71,18 @@ canvas{display:block}
   <small id="balanceText">FIND YOUR BALANCE</small>
  </div>
 </div>
-
 <div id="message">BRZ'S WHEELIE LIFE</div>
-
 <div id="controls">
- <div class="controlGroup">
+ <div class="group">
   <button class="control" id="leanBack">⬅<small>LEAN BACK</small></button>
   <button class="control" id="leanForward">➡<small>LEAN FORWARD</small></button>
  </div>
- <div class="controlGroup">
+ <div class="group">
   <button class="control" id="brake">▼<small>BRAKE</small></button>
   <button class="control" id="gas">▲<small>THROTTLE</small></button>
  </div>
 </div>
-
 <div id="toast"></div>
-
 <div id="garage">
  <div id="garageHeader">
   <div><h1>🏍️ BIKE GARAGE</h1><small>Choose your ride</small></div>
@@ -113,14 +103,11 @@ const $=id=>document.getElementById(id);
 const saveKeys={
  coins:'wlCoins',best:'wlBest',longest:'wlLongest',total:'wlTotal',
  earned:'wlEarned',bike:'wlBike',unlocked:'wlUnlocked',
- paints:'wlPaints',upgrades:'wlUpgrades',map:'wlMap'
+ paints:'wlPaints',upgrades:'wlUpgrades'
 };
-
-function read(key,fallback){
- try{
-  const v=localStorage.getItem(saveKeys[key]);
-  return v===null?fallback:JSON.parse(v);
- }catch{return fallback}
+function read(k,f){
+ try{const v=localStorage.getItem(saveKeys[k]);return v===null?f:JSON.parse(v)}
+ catch{return f}
 }
 let coins=read('coins',0),best=read('best',0),longest=read('longest',0);
 let total=read('total',0),earned=read('earned',0);
@@ -157,23 +144,18 @@ const bikes=[
 ];
 
 function save(){
- for(const [k,v] of Object.entries({
-  coins,best,longest,total,earned,bike:selected,unlocked,paints,upgrades
- })){
+ for(const [k,v] of Object.entries({coins,best,longest,total,earned,bike:selected,unlocked,paints,upgrades})){
   try{localStorage.setItem(saveKeys[k],JSON.stringify(v))}catch{}
  }
 }
 setInterval(save,3000);
-window.addEventListener('beforeunload',save);
+addEventListener('beforeunload',save);
 
-// THREE.JS WORLD
+// WORLD
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x91c9e7);
-scene.fog=new THREE.Fog(0x91c9e7,45,230);
-
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
-camera.position.set(0,5,-10);
-
+scene.fog=new THREE.Fog(0x91c9e7,55,240);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
@@ -183,193 +165,167 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
 $('game').appendChild(renderer.domElement);
-
 scene.add(new THREE.HemisphereLight(0xffffff,0x52677a,2));
-const sun=new THREE.DirectionalLight(0xffffff,2.4);
-sun.position.set(-20,35,-10);
-sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);
-scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-15,30,-15);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);scene.add(sun);
 
-const mat=(colour,rough=.7,metal=0)=>new THREE.MeshStandardMaterial({
- color:colour,roughness:rough,metalness:metal
-});
-const roadMat=mat(0x303945,.95);
-const grassMat=mat(0x548b52);
-const whiteMat=mat(0xffffff);
-const darkMat=mat(0x171d26,.65);
-const metalMat=mat(0x8999a5,.35,.8);
-const tyreMat=mat(0x101318,.9);
-const glassMat=new THREE.MeshStandardMaterial({color:0x75c7e8,roughness:.25,metalness:.1});
-
-function box(parent,x,y,z,sx,sy,sz,material){
- const mesh=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);
- mesh.position.set(x,y,z);
- mesh.castShadow=true;mesh.receiveShadow=true;
- parent.add(mesh);return mesh;
+const material=(c,r=.65,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const grass=material(0x548b52),asphalt=material(0x303945),white=material(0xffffff);
+const rubber=material(0x111318,.95),steel=material(0x9aaab4,.3,.85);
+const black=material(0x202832,.6,.2);
+function box(parent,x,y,z,sx,sy,sz,mat){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
 }
-function cylinder(parent,x,y,z,r1,r2,h,material,segments=12,rotation=0){
- const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);
- mesh.position.set(x,y,z);mesh.rotation.z=rotation;
- mesh.castShadow=true;parent.add(mesh);return mesh;
+function tube(parent,a,b,r,mat){
+ const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b);
+ const d=end.clone().sub(start);
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),9),mat);
+ o.position.copy(start.add(end).multiplyScalar(.5));
+ o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+ o.castShadow=true;parent.add(o);return o;
 }
-function wheel(parent,x,y,z,r){
- const group=new THREE.Group();group.position.set(x,y,z);parent.add(group);
- const tyre=new THREE.Mesh(new THREE.TorusGeometry(r,.085,10,24),tyreMat);
- tyre.rotation.y=Math.PI/2;tyre.castShadow=true;group.add(tyre);
- const hub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.13,16),metalMat);
- hub.rotation.z=Math.PI/2;group.add(hub);
- const rim=new THREE.Mesh(new THREE.TorusGeometry(r*.72,.025,6,20),mat(0xc2d0d8,.35,.8));
- rim.rotation.y=Math.PI/2;group.add(rim);
- for(let i=0;i<8;i++){
-  const a=i*Math.PI/4;
-  const spoke=box(group,Math.cos(a)*r*.36,Math.sin(a)*r*.36,0,.035,r*.72,.025,metalMat);
-  spoke.rotation.z=a;
+function sphere(parent,x,y,z,sx,sy,sz,mat){
+ const o=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),mat);
+ o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o;
+}
+function wheel(parent,z,r){
+ const g=new THREE.Group();g.position.set(0,r,z);parent.add(g);
+ // Wheel axis points across the bike, so it is seen as a circle from the side.
+ const tyre=new THREE.Mesh(new THREE.TorusGeometry(r*.82,r*.18,12,36),rubber);
+ tyre.rotation.y=Math.PI/2;tyre.castShadow=true;g.add(tyre);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(r*.66,.025,8,32),steel);
+ rim.rotation.y=Math.PI/2;g.add(rim);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.2,16),steel);
+ hub.rotation.z=Math.PI/2;g.add(hub);
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6;
+  tube(g,[0,Math.cos(a)*r*.13,Math.sin(a)*r*.13],
+       [0,Math.cos(a)*r*.65,Math.sin(a)*r*.65],.012,steel);
  }
- return group;
+ return g;
 }
-
-const ground=box(scene,0,-.55,70,300,1,300,grassMat);
-const road=box(scene,0,-.02,65,12,.12,260,roadMat);
-for(let side of [-1,1]){
- box(scene,side*6.25,.03,65,.35,.12,260,whiteMat);
- for(let z=-55;z<190;z+=10){
-  box(scene,0,.05,z,.13,.025,4,mat(0xe9e6cf));
- }
-}
+box(scene,0,-.55,70,300,1,300,grass);
+box(scene,0,-.02,65,12,.12,260,asphalt);
+for(let x of [-6.05,6.05])box(scene,x,.04,65,.12,.04,260,white);
+for(let z=-55;z<200;z+=10)box(scene,0,.05,z,.12,.025,4,white);
 function tree(x,z){
- const trunk=cylinder(scene,x,.7,z,.18,.23,1.5,mat(0x69442c));
- const leaves=new THREE.Mesh(new THREE.ConeGeometry(1.25,3.2,8),mat(0x236b45));
- leaves.position.set(x,2.7,z);leaves.castShadow=true;scene.add(leaves);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,1.4,8),material(0x68452c));
+ trunk.position.set(x,.7,z);scene.add(trunk);
+ const leaves=new THREE.Mesh(new THREE.ConeGeometry(1.1,3,8),material(0x216b43));
+ leaves.position.set(x,2.6,z);leaves.castShadow=true;scene.add(leaves);
 }
-for(let z=-45;z<220;z+=12){
- tree(-11-Math.random()*8,z);
- tree(11+Math.random()*8,z+5);
-}
-for(let i=0;i<25;i++){
- const x=(Math.random()>.5?1:-1)*(17+Math.random()*35);
- const z=-20+Math.random()*220;
- const h=4+Math.random()*12;
- const building=box(scene,x,h/2,z,4+Math.random()*6,h,5+Math.random()*8,
-  mat([0x8399a8,0x9da9b0,0x687f90][i%3]));
- box(scene,x,h+0.05,z,4.2+Math.random()*6,.15,5.2,mat(0x364c60));
+for(let z=-50;z<220;z+=13){tree(-11-Math.random()*7,z);tree(11+Math.random()*7,z+4)}
+for(let i=0;i<35;i++){
+ const x=(Math.random()>.5?1:-1)*(18+Math.random()*32);
+ const z=-20+Math.random()*230,h=5+Math.random()*10;
+ box(scene,x,h/2,z,5,h,7,material([0x8399a8,0x9da9b0,0x687f90][i%3]));
 }
 
-// BIKE MODEL
-const bikePivot=new THREE.Group();
-scene.add(bikePivot);
-const bikeVisual=new THREE.Group();
-bikePivot.add(bikeVisual);
+// BIKE: longitudinal direction is Z, side view camera is on X.
+const bikeRoot=new THREE.Group();scene.add(bikeRoot);
+const bikeLean=new THREE.Group();bikeRoot.add(bikeLean);
+const bike=new THREE.Group();bikeLean.add(bike);
+let wheelGroups=[];
+function makeBike(index){
+ while(bike.children.length)bike.remove(bike.children[0]);
+ wheelGroups=[];
+ const spec=bikes[index],colour=paints[index]||spec[1];
+ const paint=material(colour,.36,.12);
+ const dark=material(0x171e27,.6,.2);
+ const frame=material(0x454e58,.38,.7);
+ const silver=material(0xb7c5cc,.28,.8);
+ const electric=spec[2]==='electric',dirt=spec[2]==='dirt';
+ const scale=index===22?.83:1;
+ bike.scale.setScalar(scale);
 
-let wheels=[];
-let bikeColour=0x19c6e8;
+ // Realistic wheel size and placement.
+ const rear=wheel(bike,-.88,.43);
+ const front=wheel(bike,.98,.43);
+ wheelGroups.push(rear,front);
 
-function buildBike(index){
- while(bikeVisual.children.length)bikeVisual.remove(bikeVisual.children[0]);
- wheels=[];
- const data=bikes[index]||bikes[0];
- bikeColour=paints[index]||data[1];
- const colourMat=mat(bikeColour,.35,.15);
- const frameMat=mat(0x343c45,.45,.65);
- const isDirt=data[2]==='dirt';
- const isElectric=data[2]==='electric';
- const scale=index===22?.78:1;
- bikeVisual.scale.setScalar(scale);
- const back=wheel(bikeVisual,-.9,.55,0,.48);
- const front=wheel(bikeVisual,.95,.55,0,.48);
- wheels.push(back,front);
-
- // Frame and body
- cylinder(bikeVisual,-.42,.95,0,.055,.055,1.15,frameMat,8,-.5);
- cylinder(bikeVisual,.25,1.02,0,.055,.055,.85,frameMat,8,.7);
- cylinder(bikeVisual,-.15,.85,0,.05,.05,.9,frameMat,8,1.1);
- box(bikeVisual,-.15,1.2,0,.75,.18,.34,darkMat);
-
- // Engine or electric battery
- if(isElectric){
-  box(bikeVisual,-.08,.92,0,.52,.57,.43,mat(0x303c46,.45,.4));
-  box(bikeVisual,-.08,1.23,0,.48,.12,.44,colourMat);
+ // Swingarm, main frame and subframe.
+ tube(bike,[0,.45,-.88],[0,1.03,-.12],.065,frame);
+ tube(bike,[0,1.03,-.12],[0,.55,.98],.065,frame);
+ tube(bike,[0,.55,.98],[0,.45,-.88],.045,frame);
+ tube(bike,[0,1.08,-.2],[0,1.42,-.66],.045,frame);
+ tube(bike,[0,1.42,-.66],[0,1.38,-.96],.045,frame);
+ // Swingarm pivot and rear shock.
+ sphere(bike,0,.82,-.24,.11,.11,.11,silver);
+ tube(bike,[0,.52,-.7],[0,1.25,-.35],.055,material(0xe1b33e));
+ // Electric battery or petrol engine.
+ if(electric){
+  box(bike,0,.91,-.02,.37,.57,.48,material(0x303b46,.4,.4));
+  box(bike,0,1.12,-.02,.39,.12,.5,paint);
+  box(bike,0,.91,.18,.39,.22,.12,dark);
  }else{
-  const engine=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),metalMat);
-  engine.position.set(-.15,.93,0);engine.scale.set(1,.85,.7);bikeVisual.add(engine);
-  box(bikeVisual,-.42,1.35,0,.55,.12,.35,darkMat);
+  sphere(bike,0,.87,-.05,.25,.29,.23,silver);
+  box(bike,0,1.05,-.05,.42,.22,.32,dark);
+  tube(bike,[0,.8,-.1],[0,.48,.4],.045,silver);
+  tube(bike,[0,.8,-.1],[0,.55,-.55],.045,silver);
  }
- // Tank / top cover
- const tank=new THREE.Mesh(new THREE.SphereGeometry(.42,14,10),colourMat);
- tank.position.set(.05,1.48,0);tank.scale.set(1.15,.65,.62);bikeVisual.add(tank);
- // Front fairing
- if(!isDirt){
-  const fairing=new THREE.Mesh(new THREE.SphereGeometry(.35,14,10),colourMat);
-  fairing.position.set(.82,1.48,0);fairing.scale.set(.7,1.15,.8);bikeVisual.add(fairing);
-  box(bikeVisual,1.02,1.55,0,.12,.17,.35,glassMat);
- }else{
-  box(bikeVisual,.84,1.65,0,.28,.1,.35,colourMat);
-  box(bikeVisual,.98,1.48,0,.1,.25,.28,whiteMat);
- }
- // Mudguards
- const frontGuard=new THREE.Mesh(new THREE.BoxGeometry(.95,.1,.28),colourMat);
- frontGuard.position.set(.96,1.1,0);frontGuard.rotation.z=-.1;bikeVisual.add(frontGuard);
- const rearGuard=new THREE.Mesh(new THREE.BoxGeometry(.8,.09,.28),colourMat);
- rearGuard.position.set(-.95,1.13,0);rearGuard.rotation.z=.12;bikeVisual.add(rearGuard);
- // Seat
- const seat=new THREE.Mesh(new THREE.BoxGeometry(.75,.14,.35),darkMat);
- seat.position.set(-.55,1.52,0);seat.rotation.z=-.05;bikeVisual.add(seat);
- // Forks
- cylinder(bikeVisual,.78,.88,0,.055,.055,.85,metalMat,8,-.2);
- cylinder(bikeVisual,1.02,.91,0,.045,.045,.85,metalMat,8,-.2);
- // Handlebars
- cylinder(bikeVisual,.88,1.85,0,.035,.035,.85,metalMat,8,Math.PI/2);
- // Rear suspension
- cylinder(bikeVisual,-.58,.9,0,.06,.06,.65,mat(0xe4b72e),8,-.5);
-
- // Rider
- const rider=new THREE.Group();bikeVisual.add(rider);
- const body=mat(0x192a42);
- const suit=mat(index===13?0x8edc27:bikeColour);
- const helmetMat=mat(0xe9f4fa,.25);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.48,4,8),suit);
- torso.position.set(-.2,2.03,0);torso.rotation.z=-.25;rider.add(torso);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.19,12,10),helmetMat);
- head.position.set(.04,2.43,0);rider.add(head);
- const visor=new THREE.Mesh(new THREE.BoxGeometry(.18,.07,.25),darkMat);
- visor.position.set(.16,2.45,0);rider.add(visor);
- // Arms
+ // Seat and rear bodywork.
+ const seat=box(bike,0,1.48,-.48,.35,.13,.67,dark);
+ seat.rotation.x=-.07;
+ const tail=sphere(bike,0,1.51,-.84,.23,.13,.34,paint);
+ tail.rotation.x=-.15;
+ // Main tank / top body.
+ const tank=sphere(bike,0,1.48,.04,.27,.25,.48,paint);
+ tank.rotation.x=.12;
+ // Side covers.
  for(let side of [-1,1]){
-  const arm=cylinder(rider,.24,1.84,side*.16,.075,.07,.58,suit,8,-.8);
-  const leg=cylinder(rider,-.38,1.35,side*.16,.095,.08,.65,body,8,.45);
-  const boot=box(rider,-.12,1.12,side*.16,.3,.14,.18,darkMat);
-  const hand=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),mat(0x20252a));
-  hand.position.set(.53,1.75,side*.17);rider.add(hand);
+  const cover=box(bike,side*.19,1.12,-.05,.09,.32,.43,paint);
+  cover.rotation.x=-.12;
  }
- // Headlight
- const lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),mat(0xe9fbff,.2));
- lamp.position.set(1.14,1.48,0);bikeVisual.add(lamp);
- bikeVisual.userData.rider=rider;
-}
-
-buildBike(selected);
-
-// ROAD DETAILS
-const roadside=[];
-for(let z=-20;z<230;z+=18){
+ // Front forks, triple clamp and handlebars.
+ tube(bike,[0,.46,.98],[0,1.64,.65],.055,silver);
+ tube(bike,[0,.46,.98],[0,1.64,.77],.055,frame);
+ tube(bike,[0,1.64,.7],[0,1.78,.48],.065,frame);
+ tube(bike,[-.42,1.76,.48],[.42,1.76,.48],.035,silver);
+ for(let side of [-1,1])sphere(bike,side*.45,1.76,.48,.1,.055,.055,dark);
+ // Front mudguard and headlight.
+ const mud=box(bike,0,1.05,1.03,.38,.08,.8,paint);mud.rotation.x=.1;
+ sphere(bike,0,1.57,.65,.17,.13,.13,material(0xe8f7ff,.2));
+ // Rear mudguard.
+ const rearGuard=box(bike,0,1.18,-.99,.32,.08,.48,paint);rearGuard.rotation.x=-.16;
+ // Footpegs and brake details.
  for(let side of [-1,1]){
-  const post=box(scene,side*6.8,.65,z,.12,1.3,.12,whiteMat);
-  roadside.push(post);
+  tube(bike,[side*.12,.72,-.35],[side*.3,.7,-.35],.035,silver);
+  sphere(bike,side*.3,.7,-.35,.12,.035,.06,dark);
  }
+ // Rider group.
+ const rider=new THREE.Group();bike.add(rider);
+ const suit=material(index===13?0x8edc27:colour,.6);
+ const helmet=material(0xe9f3f7,.25);
+ // Torso and helmet.
+ const body=sphere(rider,0,2.02,-.12,.22,.39,.2,suit);
+ body.rotation.x=-.48;
+ sphere(rider,0,2.43,.1,.19,.2,.19,helmet);
+ sphere(rider,0,2.44,.25,.14,.07,.035,black);
+ // Arms reaching handlebars.
+ tube(rider,[0,2.18,-.03],[0,1.92,.38],.075,suit);
+ for(let side of [-1,1]){
+  tube(rider,[side*.1,2.17,0],[side*.17,1.86,.42],.065,suit);
+  sphere(rider,side*.17,1.85,.43,.07,.07,.07,dark);
+  // Legs bent down to the pegs.
+  tube(rider,[side*.12,1.82,-.18],[side*.18,1.32,-.43],.09,suit);
+  tube(rider,[side*.18,1.32,-.43],[side*.18,.82,-.35],.075,dark);
+  sphere(rider,side*.18,.8,-.35,.12,.08,.17,black);
+ }
+ bike.userData.rider=rider;
 }
+makeBike(selected);
 
-// Controls and physics
+// INPUT
 const keys={gas:false,brake:false,back:false,forward:false};
 function bind(id,key){
  const el=$(id);
  el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;el.setPointerCapture(e.pointerId)});
- ['pointerup','pointercancel','lostpointercapture'].forEach(type=>
-  el.addEventListener(type,()=>keys[key]=false));
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>keys[key]=false));
 }
-bind('gas','gas');bind('brake','brake');
-bind('leanBack','back');bind('leanForward','forward');
-
-window.addEventListener('keydown',e=>{
+bind('gas','gas');bind('brake','brake');bind('leanBack','back');bind('leanForward','forward');
+addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
  if(k==='w'||k==='arrowup')keys.gas=true;
@@ -378,7 +334,7 @@ window.addEventListener('keydown',e=>{
  if(k==='d'||k==='arrowright')keys.forward=true;
  if(k==='p')togglePause();
 });
-window.addEventListener('keyup',e=>{
+addEventListener('keyup',e=>{
  const k=e.key.toLowerCase();
  if(k==='w'||k==='arrowup')keys.gas=false;
  if(k==='s'||k==='arrowdown')keys.brake=false;
@@ -386,112 +342,109 @@ window.addEventListener('keyup',e=>{
  if(k==='d'||k==='arrowright')keys.forward=false;
 });
 
-let speed=0,angle=0,angularVelocity=0,distance=0;
-let score=0,sessionCoins=0,rideBest=0;
-let paused=false,crashed=false,garageOpen=false;
-let cameraMode=0;
-let lastTime=performance.now();
+let speed=0,angle=0,angularVelocity=0,distance=0,score=0;
+let paused=false,garageOpen=false,crashed=false,cameraMode=0;
+let sessionCoins=0,lastTime=performance.now(),lastCoinDistance=0,lastCoinScore=0;
 let toastTimer;
 function toast(msg){
  $('toast').textContent=msg;$('toast').style.display='block';
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',1800);
 }
 function resetRide(){
- speed=0;angle=0;angularVelocity=0;score=0;distance=0;crashed=false;
- bikePivot.rotation.z=0;
+ speed=0;angle=0;angularVelocity=0;score=0;distance=0;
+ lastCoinDistance=0;lastCoinScore=0;crashed=false;
+ bikeRoot.rotation.set(0,0,0);bikeLean.rotation.set(0,0,0);
  $('message').textContent='';
 }
 function togglePause(){
  if(garageOpen)return;
- paused=!paused;
- $('pauseBtn').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';
+ paused=!paused;$('pauseBtn').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';
  $('message').textContent=paused?'PAUSED':'';
 }
-function changeCamera(){cameraMode=(cameraMode+1)%3;toast(['Chase camera','Close camera','Wide camera'][cameraMode])}
+function changeCamera(){cameraMode=(cameraMode+1)%3;toast(['Side camera','Closer side camera','Wide side camera'][cameraMode])}
 
 function update(dt){
  if(paused||garageOpen)return;
  if(crashed){
-  speed*=Math.pow(.97,dt*60);
-  angle=Math.max(0,angle-40*dt);
-  if(speed<.3){crashed=false;resetRide()}
+  speed=Math.max(0,speed-25*dt);
+  angle=Math.max(0,angle-38*dt);
+  if(speed<.2){resetRide()}
   return;
  }
  const power=1+upgrades*.12;
- if(keys.gas)speed+=23*power*dt;
+ if(keys.gas)speed+=22*power*dt;
  if(keys.brake)speed-=38*dt;
- speed-=speed*(keys.gas?.025:.15)*dt;
+ speed-=speed*(keys.gas?.025:.13)*dt;
  speed=THREE.MathUtils.clamp(speed,0,48);
 
- const speedFactor=Math.min(speed/17,1);
- let torque=0;
- torque+=(keys.gas?24*speedFactor:0);
- torque-=Math.sin(THREE.MathUtils.degToRad(angle))*13;
- torque+=(34-angle)*.17;
+ const sf=Math.min(speed/16,1);
+ let torque=(keys.gas?25*sf:0)-Math.sin(THREE.MathUtils.degToRad(angle))*12;
+ torque+=(33-angle)*.15;
  if(keys.back)torque+=48;
- if(keys.forward)torque-=62;
- if(keys.brake)torque-=12;
- if(speed<5)torque-=angle*1.5;
+ if(keys.forward)torque-=64;
+ if(keys.brake)torque-=14;
+ if(speed<4)torque-=angle*1.5;
  angularVelocity+=torque*dt;
  angularVelocity*=Math.pow(.91,dt*60);
- angle+=angularVelocity*dt;
- angle=THREE.MathUtils.clamp(angle,0,100);
+ angle=THREE.MathUtils.clamp(angle+angularVelocity*dt,0,100);
 
  if(angle>=90){
   crashed=true;toast('LOOP OUT! TRY AGAIN');
   $('message').textContent='LOOP OUT!';
-  angularVelocity=-10;
   setTimeout(()=>$('message').textContent='',1200);
  }
  if(angle>0&&speed>5){
-  const balance=34;
-  const quality=Math.max(0,1-Math.abs(angle-balance)/35);
+  const quality=Math.max(0,1-Math.abs(angle-33)/34);
   score+=speed*quality*dt*2.2;
-  rideBest=Math.max(rideBest,score);
   best=Math.max(best,Math.floor(score));
   longest=Math.max(longest,distance);
  }
  distance+=speed*dt;
  total+=speed*dt;
 
- // Reward coins as you ride and perform wheelies
- const newCoins=Math.floor(distance/35);
- const oldCoins=Math.floor((distance-speed*dt)/35);
- if(newCoins>oldCoins){
-  coins+=newCoins-oldCoins;
-  earned+=newCoins-oldCoins;
-  sessionCoins+=newCoins-oldCoins;
+ // Coins for distance and wheelie score.
+ const distanceCoins=Math.floor(distance/35);
+ if(distanceCoins>lastCoinDistance){
+  const earnedNow=distanceCoins-lastCoinDistance;
+  coins+=earnedNow;earned+=earnedNow;sessionCoins+=earnedNow;
+  lastCoinDistance=distanceCoins;
  }
- if(angle>12&&speed>10&&Math.floor(score/100)>Math.floor((score-speed*dt)/100)){
-  coins+=2;earned+=2;sessionCoins+=2;
+ const scoreCoins=Math.floor(score/100);
+ if(scoreCoins>lastCoinScore){
+  const earnedNow=(scoreCoins-lastCoinScore)*2;
+  coins+=earnedNow;earned+=earnedNow;sessionCoins+=earnedNow;
+  lastCoinScore=scoreCoins;
  }
- bikePivot.rotation.z=-THREE.MathUtils.degToRad(angle);
- bikePivot.position.z=distance;
- bikePivot.position.y=0;
- wheels.forEach(w=>w.rotation.x-=speed*dt*1.4);
+
+ // Lift front of bike around rear wheel.
+ bikeLean.rotation.x=-THREE.MathUtils.degToRad(angle);
+ bikeRoot.position.z=distance;
+ bikeRoot.position.y=0;
+ bikeRoot.position.x=0;
+ bikeRoot.rotation.z=0;
+ bike.userData.rider.rotation.x=THREE.MathUtils.degToRad(angle*.12);
+ wheelGroups.forEach(w=>w.rotation.x-=speed*dt*1.4);
 
  $('speed').textContent=Math.round(speed*2.237);
  $('coins').textContent=coins;
  $('score').textContent=Math.floor(score);
  $('angle').textContent=Math.round(angle)+'°';
- $('balanceFill').style.width=Math.min(100,Math.max(0,100-Math.abs(angle-34)*2.5))+'%';
- $('balanceText').textContent=angle>20&&angle<48?'NICE BALANCE':'FIND YOUR BALANCE';
+ $('balanceFill').style.width=Math.max(0,100-Math.abs(angle-33)*2.5)+'%';
+ $('balanceText').textContent=angle>20&&angle<47?'NICE BALANCE':'FIND YOUR BALANCE';
 }
 
-// Camera
-const cameraTarget=new THREE.Vector3();
+// SIDE CAMERA: camera sits beside the motorcycle and looks across the road.
+const target=new THREE.Vector3();
 function updateCamera(dt){
- const z=bikePivot.position.z;
- let desired;
- if(cameraMode===0)desired=new THREE.Vector3(0,4.1,z-8.5);
- if(cameraMode===1)desired=new THREE.Vector3(0,3.1,z-5.5);
- if(cameraMode===2)desired=new THREE.Vector3(0,7,z-13);
+ const z=bikeRoot.position.z;
+ let offset=cameraMode===0?7.5:cameraMode===1?5.5:11;
+ const desired=new THREE.Vector3(offset,3.2,z-1.8);
  camera.position.lerp(desired,1-Math.pow(.001,dt));
- cameraTarget.set(0,1.4,z+5);
- camera.lookAt(cameraTarget);
+ target.set(0,1.2,z+.2);
+ camera.lookAt(target);
 }
 
-// Garage
+// GARAGE
 function openGarage(){
  paused=true;garageOpen=true;$('garage').classList.add('show');
  $('message').textContent='';renderGarage();
@@ -506,14 +459,13 @@ function renderGarage(){
   const card=document.createElement('div');
   card.className='bikeCard'+(i===selected?' selected':'');
   const owned=unlocked.includes(i);
-  card.innerHTML=`<h3>${b[0]}</h3>
-   <p>${b[2].toUpperCase()} BIKE</p>
-   <p>${owned?'UNLOCKED':'PRICE: '+b[3].toLocaleString()+' COINS'}</p>
-   <button>${i===selected?'SELECTED':owned?'SELECT BIKE':'UNLOCK BIKE'}</button>`;
+  card.innerHTML=`<h3>${b[0]}</h3><p>${b[2].toUpperCase()} BIKE</p>
+  <p>${owned?'UNLOCKED':'PRICE: '+b[3].toLocaleString()+' COINS'}</p>
+  <button>${i===selected?'SELECTED':owned?'SELECT BIKE':'UNLOCK BIKE'}</button>`;
   card.querySelector('button').onclick=()=>{
-   if(owned){selected=i;buildBike(i);save();renderGarage();toast(b[0]+' selected')}
+   if(owned){selected=i;makeBike(i);save();renderGarage();toast(b[0]+' selected')}
    else if(coins>=b[3]){
-    coins-=b[3];unlocked.push(i);selected=i;buildBike(i);save();renderGarage();toast('BIKE UNLOCKED!');
+    coins-=b[3];unlocked.push(i);selected=i;makeBike(i);save();renderGarage();toast('BIKE UNLOCKED!');
    }else toast('YOU NEED MORE COINS!');
   };
   $('bikeGrid').appendChild(card);
@@ -528,27 +480,20 @@ function paintBike(){
  const colours=[0x19c6e8,0xff3030,0x9c4dff,0x29d66d,0xffffff,0xffa020,0x111111];
  const current=paints[selected]||bikes[selected][1];
  const next=colours[(colours.indexOf(current)+1)%colours.length];
- paints[selected]=next;buildBike(selected);save();toast('BIKE REPAINTED!');
+ paints[selected]=next;makeBike(selected);save();toast('BIKE REPAINTED!');
 }
-window.openGarage=openGarage;
-window.closeGarage=closeGarage;
-window.changeCamera=changeCamera;
-window.togglePause=togglePause;
-window.resetRide=resetRide;
-window.buyUpgrade=buyUpgrade;
-window.paintBike=paintBike;
+window.openGarage=openGarage;window.closeGarage=closeGarage;
+window.changeCamera=changeCamera;window.togglePause=togglePause;
+window.resetRide=resetRide;window.buyUpgrade=buyUpgrade;window.paintBike=paintBike;
 
-// Main loop
+// LOOP
 function animate(now){
  requestAnimationFrame(animate);
  const dt=Math.min((now-lastTime)/1000,.035);lastTime=now;
- update(dt);
- updateCamera(dt);
- renderer.render(scene,camera);
+ update(dt);updateCamera(dt);renderer.render(scene,camera);
 }
 requestAnimationFrame(animate);
-
-window.addEventListener('resize',()=>{
+addEventListener('resize',()=>{
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
